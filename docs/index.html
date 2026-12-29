@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Andl4l Mac Suite — Tiny Native macOS Utilities</title>
+  <meta name="description" content="Zero-telemetry native macOS utilities by Andl4l: QuotaBar, DropShelf, SnapOCR, and MacVPN Share. Universal Apple Silicon & Intel builds via Homebrew." />
+  <link rel="icon" type="image/svg+xml" href="dropshelf/favicon.svg" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafafa; --surface: #ffffff; --surface-alt: #f3f4f6;
+      --border: #e4e6eb; --border-strong: #d0d4dc;
+      --text: #111318; --muted: #5a6070; --subtle: #7c8291;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0c10; --surface: #12141b; --surface-alt: #181b24;
+        --border: #222530; --border-strong: #2f3342;
+        --text: #f3f4f6; --muted: #9aa1b2; --subtle: #6e7587;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 66px; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .nav-r { display: flex; align-items: center; gap: 16px; font-size: 13.5px; }
+    .nav-r a { color: var(--muted); text-decoration: none; }
+    .nav-r a:hover { color: var(--text); }
+    .lang-sel { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
+    header { padding: 64px 0 40px; max-width: 680px; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--subtle); margin-bottom: 12px; }
+    h1 { margin: 0 0 16px; font-size: clamp(32px, 4.8vw, 48px); letter-spacing: -0.035em; line-height: 1.08; }
+    .lead { margin: 0; font-size: 16.5px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 56px; }
+    @media (max-width: 680px) { .wrap { padding: 0 16px; } .grid { grid-template-columns: 1fr; } header { padding: 40px 0 28px; } }
+    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.14s ease, transform 0.14s ease; }
+    .card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .icon-box { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+    .card h2 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .tag { font-family: var(--mono); font-size: 11px; color: var(--subtle); }
+    .card p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+    .cmd { font-family: var(--mono); font-size: 11.5px; padding: 7px 10px; border-radius: 7px; background: var(--surface-alt); border: 1px solid var(--border); overflow-x: auto; white-space: nowrap; }
+    .go { font-size: 13px; font-weight: 600; }
+    footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">Andl4l Mac Suite</a>
+      <div class="nav-r">
+        <a href="https://github.com/Andl4l/mac-suite" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/Andl4l/homebrew-tap" target="_blank" rel="noreferrer">Homebrew Tap</a>
+        <select id="langSel" class="lang-sel" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option></select>
+      </div>
+    </nav>
+
+    <header>
+      <div class="eyebrow" data-i18n="eyebrow">Apple Silicon · Intel · Windows · MIT License</div>
+      <h1 data-i18n="title">Tiny native utilities. Zero Electron bloat.</h1>
+      <p class="lead" data-i18n="lead">Small, focused tools written in pure Swift (plus MacVPN Share) that sit quietly in your menu bar, store secrets locally, and install in one Homebrew command.</p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="https://andl4l.github.io/quotabar/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box" style="background:#14161e;border:1px solid rgba(255,255,255,.12);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 16.5A8 8 0 1 1 19 16.5" stroke="rgba(255,255,255,.25)" stroke-width="2.4" stroke-linecap="round"/><path d="M5 16.5A8 8 0 0 1 16.8 6.9" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14L16.2 9.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div><h2>QuotaBar</h2><div class="tag">v1.1.0 · macOS + Windows</div></div>
+          </div>
+          <p data-i18n="qbDesc">Track Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas and monthly API spend straight from your menu bar or Windows tray.</p>
+        </div>
+        <div><div class="cmd">brew install --cask Andl4l/tap/quotabar</div></div>
+      </a>
+
+      <a class="card" href="./dropshelf/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box" style="background:#101828;border:1px solid rgba(56,189,248,.3);">
+              <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M16 37v8a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-8" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16v21m-9-8 9 9 9-9" stroke="#fff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h2>DropShelf</h2><div class="tag">v1.0.0 · arm64 + x86_64</div></div>
+          </div>
+          <p data-i18n="dsDesc">A lightweight floating drag-and-drop shelf anchored to your screen edge. Park files, folders, or text snippets while switching spaces.</p>
+        </div>
+        <div><div class="cmd">brew install --cask Andl4l/tap/dropshelf</div></div>
+      </a>
+
+      <a class="card" href="./snapocr/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box" style="background:#171228;border:1px solid rgba(167,139,250,.3);">
+              <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M16 24v-6a2 2 0 0 1 2-2h6M40 16h6a2 2 0 0 1 2 2v6M48 40v6a2 2 0 0 1-2 2h-6M24 48h-6a2 2 0 0 1-2-2v-6" stroke="#a78bfa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 27h18M23 34h14M23 41h9" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+            </div>
+            <div><h2>SnapOCR</h2><div class="tag">v1.0.0 · arm64 + x86_64</div></div>
+          </div>
+          <p data-i18n="soDesc">Instant offline screenshot-to-text powered by Apple Vision OCR (Russian + English). Press Cmd+Shift+2 and paste right away.</p>
+        </div>
+        <div><div class="cmd">brew install --cask Andl4l/tap/snapocr</div></div>
+      </a>
+
+      <a class="card" href="./macvpn/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box" style="background:#0d1d1a;border:1px solid rgba(45,212,191,.3);">
+              <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M32 13 48 19v13c0 10.2-6.8 18.6-16 21-9.2-2.4-16-10.8-16-21V19l16-6Z" stroke="#2dd4bf" stroke-width="4.4" stroke-linejoin="round"/><path d="m25 32 5 5 10-10" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h2>MacVPN Share</h2><div class="tag">v2.0.0 · Apple Silicon</div></div>
+          </div>
+          <p data-i18n="mvDesc">Share your Mac's network as a private VLESS + REALITY or WebSocket VPN tunnel with instant QR codes for phones and remote peers.</p>
+        </div>
+        <div><div class="cmd">brew install --cask Andl4l/tap/macvpn-share</div></div>
+      </a>
+    </div>
+
+    <footer>
+      <span>Andl4l Mac Suite · MIT License</span>
+      <span><a href="https://github.com/Andl4l" target="_blank" rel="noreferrer">github.com/Andl4l</a></span>
+    </footer>
+  </div>
+  <script>
+    const T = {
+      en: {
+        eyebrow: "Apple Silicon · Intel · Windows · MIT License",
+        title: "Tiny native utilities. Zero Electron bloat.",
+        lead: "Small, focused tools written in pure Swift (plus MacVPN Share) that sit quietly in your menu bar, store secrets locally, and install in one Homebrew command.",
+        qbDesc: "Track Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas and monthly API spend straight from your menu bar or Windows tray.",
+        dsDesc: "A lightweight floating drag-and-drop shelf anchored to your screen edge. Park files, folders, or text snippets while switching spaces.",
+        soDesc: "Instant offline screenshot-to-text powered by Apple Vision OCR (Russian + English). Press Cmd+Shift+2 and paste right away.",
+        mvDesc: "Share your Mac's network as a private VLESS + REALITY or WebSocket VPN tunnel with instant QR codes for phones and remote peers."
+      },
+      ru: {
+        eyebrow: "Apple Silicon · Intel · Windows · Лицензия MIT",
+        title: "Крошечные нативные утилиты без Electron-жира.",
+        lead: "Набор сфокусированных инструментов на чистом Swift (плюс MacVPN Share): живут в меню-баре, не шлют телеметрию и ставятся одной командой Homebrew.",
+        qbDesc: "Квоты и месячные траты API для Antigravity, OpenRouter, OpenAI, Anthropic и DeepSeek в меню-баре macOS и трее Windows.",
+        dsDesc: "Плавающая полка у края экрана для временного хранения файлов, папок и текста при переключении окон и рабочих столов.",
+        soDesc: "Мгновенный офлайн-OCR скриншотов на базе Apple Vision (русский + английский). Жмёшь Cmd+Shift+2 — текст уже в буфере.",
+        mvDesc: "Превращает твой Mac в приватный VPN-релей (VLESS + REALITY / WebSocket) с мгновенным QR-кодом для подключения с телефона."
+      }
+    };
+    const sel = document.getElementById("langSel");
+    function apply(l) {
+      const lang = T[l] ? l : "en";
+      document.documentElement.lang = lang;
+      sel.value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = T[lang][el.dataset.i18n]);
+    }
+    const saved = localStorage.getItem("suite_lang");
+    const init = saved || ((navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en");
+    apply(init);
+    sel.addEventListener("change", () => { localStorage.setItem("suite_lang", sel.value); apply(sel.value); });
+  </script>
+</body>
+</html>
