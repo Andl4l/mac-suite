@@ -78,7 +78,8 @@
     .ocr-seg { display: inline-flex; border: 1px solid var(--p-border); border-radius: 6px; overflow: hidden; background: var(--p-row); }
     .ocr-seg button { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border: 0; background: transparent; color: var(--p-muted); cursor: pointer; }
     .ocr-seg button.active { background: var(--p-win); color: var(--p-text); }
-    .ocr-sample { border: 1.5px dashed var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 11px; line-height: 1.45; white-space: pre-wrap; color: var(--p-text); }
+    .ocr-sample { border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 9px; padding: 11px 12px; font-family: var(--sans); font-size: 11.5px; line-height: 1.48; white-space: pre-wrap; color: var(--p-text); position: relative; }
+    .ocr-sample::before { content: "⌘⇧2 selection"; display: block; font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
     .ocr-hist { display: grid; gap: 6px; }
     .ocr-hitem { padding: 7px 9px; border-radius: 8px; background: var(--p-row); border: 1px solid var(--p-border); font-size: 11px; color: var(--p-text); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
     .ocr-hitem span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -207,8 +208,8 @@
               <button type="button" data-l="auto">Auto</button>
             </div>
           </div>
-          <div class="ocr-sample" id="sampleBox">Error: connection reset by peer
-Ошибка: таймаут подключения (12s)</div>
+          <div class="ocr-sample" id="sampleBox">Quarterly Architecture Review
+Итоги спринта: релиз v1.1 готов</div>
           <div class="ocr-hist" id="histList"></div>
         </div>
         <div class="demo-controls">
@@ -412,7 +413,7 @@
       }
     };
     const samples = [
-      "Error: connection reset by peer\nОшибка: таймаут подключения (12s)",
+      "Quarterly Architecture Review\nИтоги спринта: релиз v1.1 готов",
       "Invoice #2026-114\nTotal due: $149.00 USD",
       "brew install --cask Andl4l/tap/snapocr\n# offline Apple Vision OCR"
     ];

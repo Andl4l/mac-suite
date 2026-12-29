@@ -91,36 +91,52 @@
     .btn-s:hover { border-color: var(--accent); }
     .meta { margin-top: 13px; font-size: 12px; color: var(--subtle); }
 
-    /* Authentic MacVPN Share App Mockup */
+    /* Authentic MacVPN Share App Dashboard Mockup */
     .mk-wrap { display: flex; flex-direction: column; gap: 10px; }
     .mockup {
       --m-bg: #fff9f6; --m-card: #ffffff; --m-surf: #f7efe9; --m-border: #e9ddd4;
-      --m-text: #11111b; --m-muted: #6c6f85; --m-accent: #d97757;
+      --m-text: #11111b; --m-muted: #6c6f85; --m-accent: #d97757; --m-btn-fg: #ffffff;
       --m-ok: #15803d; --m-ok-bg: #dcfce7;
-      background: var(--m-card); color: var(--m-text);
-      border: 1px solid var(--m-border); border-radius: 20px;
+      background: var(--m-bg); color: var(--m-text);
+      border: 1px solid var(--m-border); border-radius: 18px;
       box-shadow: var(--shadow); overflow: hidden;
     }
     .mockup[data-preview="dark"] {
       --m-bg: #1e1e2e; --m-card: #242436; --m-surf: #313244; --m-border: #45475a;
-      --m-text: #cdd6f4; --m-muted: #a6adc8; --m-accent: #cba6f7;
+      --m-text: #cdd6f4; --m-muted: #a6adc8; --m-accent: #cba6f7; --m-btn-fg: #11111b;
       --m-ok: #a6e3a1; --m-ok-bg: rgba(166, 227, 161, 0.14);
     }
-    .mk-bar { display: flex; align-items: center; gap: 7px; padding: 11px 15px; background: var(--m-surf); border-bottom: 1px solid var(--m-border); }
-    .mk-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mk-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--m-surf); border-bottom: 1px solid var(--m-border); }
+    .mk-dot { width: 9px; height: 9px; border-radius: 50%; }
     .mk-dot.r { background: #ff5f57; } .mk-dot.y { background: #febc2e; } .mk-dot.g { background: #28c840; }
-    .mk-title { margin: 0 auto; padding-right: 34px; font-size: 12px; font-weight: 600; color: var(--m-muted); }
-    .mk-body { padding: 18px; display: flex; flex-direction: column; gap: 13px; background: var(--m-bg); }
-    .mk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .mk-head strong { font-size: 14.5px; }
-    .mk-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--m-ok-bg); color: var(--m-ok); font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; }
-    .mk-qr-card { background: var(--m-surf); border: 1px dashed var(--m-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .mk-qr { width: 128px; height: 128px; background: #fff; border-radius: 11px; padding: 9px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10); }
-    .mk-uri { width: 100%; font-family: var(--mono); font-size: 10px; padding: 7px 9px; border-radius: 8px; background: var(--m-card); border: 1px solid var(--m-border); color: var(--m-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .mk-stat { background: var(--m-surf); border: 1px solid var(--m-border); border-radius: 10px; padding: 8px 6px; text-align: center; }
-    .mk-stat small { display: block; font-size: 10px; color: var(--m-muted); }
-    .mk-stat strong { font-size: 12.5px; color: var(--m-text); }
+    .mk-title { margin: 0 auto; padding-right: 30px; font-size: 11.5px; font-weight: 600; color: var(--m-muted); }
+    .mk-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--m-bg); }
+    .mk-topcard { background: var(--m-card); border: 1px solid var(--m-border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mk-topcard-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mk-topcard strong { font-size: 13px; letter-spacing: -0.01em; }
+    .mk-status { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--m-ok-bg); color: var(--m-ok); font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; }
+    .mk-stop { font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: var(--m-accent); color: var(--m-btn-fg); white-space: nowrap; }
+    .mk-stats4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .mk-stat4 { background: var(--m-card); border: 1px solid var(--m-border); border-radius: 10px; padding: 7px 6px; text-align: center; }
+    .mk-stat4 small { display: block; font-size: 9px; color: var(--m-muted); margin-bottom: 1px; }
+    .mk-stat4 strong { font-size: 11.5px; color: var(--m-text); font-variant-numeric: tabular-nums; }
+    .mk-grid2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 9px; }
+    .mk-subcard { background: var(--m-card); border: 1px solid var(--m-border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .mk-subhead { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--m-text); }
+    .mk-subhead span { font-size: 9.5px; font-weight: 500; color: var(--m-muted); }
+    .mk-qr-wrap { display: flex; justify-content: center; background: var(--m-surf); border: 1px solid var(--m-border); border-radius: 10px; padding: 8px; }
+    .mk-qr-img { width: 96px; height: 96px; display: block; border-radius: 6px; background: #fff; }
+    .mk-uri { width: 100%; font-family: var(--mono); font-size: 9px; padding: 5px 7px; border-radius: 6px; background: var(--m-surf); border: 1px solid var(--m-border); color: var(--m-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mk-client { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 8px; border-radius: 8px; background: var(--m-surf); border: 1px solid var(--m-border); font-size: 10.5px; }
+    .mk-client strong { display: block; font-size: 10.5px; color: var(--m-text); }
+    .mk-client small { font-size: 9px; color: var(--m-muted); }
+    .mk-dot-on { width: 7px; height: 7px; border-radius: 50%; background: var(--m-ok); flex-shrink: 0; }
+    .mk-dot-idle { width: 7px; height: 7px; border-radius: 50%; background: var(--m-muted); opacity: 0.45; flex-shrink: 0; }
+    .mk-add { font-size: 9.5px; font-weight: 600; text-align: center; padding: 5px; border-radius: 7px; border: 1px dashed var(--m-border); color: var(--m-muted); }
+    @media (max-width: 460px) {
+      .mk-grid2 { grid-template-columns: 1fr; }
+      .mk-stats4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .demo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
     @media (max-width: 840px) { .demo-controls { justify-content: flex-start; } }
     .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: var(--surface); }
@@ -250,21 +266,42 @@
             <span class="mk-title">MacVPN Share</span>
           </div>
           <div class="mk-body">
-            <div class="mk-head">
-              <strong>Personal Exit Node</strong>
-              <span class="mk-status" id="mkStatus">● ONLINE · REALITY</span>
+            <div class="mk-topcard">
+              <div class="mk-topcard-l">
+                <strong>MacVPN Share</strong>
+                <span class="mk-status" id="mkStatus">● ONLINE · REALITY</span>
+              </div>
+              <span class="mk-stop" data-i18n="mkStop">Stop VPN</span>
             </div>
-            <div class="mk-qr-card">
-              <svg class="mk-qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">
-                <rect width="21" height="21" fill="#fff"/>
-                <path fill="#11111b" d="M0,0h7v7h-7z M1,1v5h5v-5z M2,2h3v3h-3z M14,0h7v7h-7z M15,1v5h5v-5z M16,2h3v3h-3z M0,14h7v7h-7z M1,15v5h5v-5z M2,16h3v3h-3z M9,1h2v2h-2z M8,4h1v2h-1z M10,4h2v1h-2z M12,2h1v3h-1z M1,9h2v1h-2z M4,8h2v2h-2z M8,8h5v5h-5z M9,9v3h3v-3z M10,10h1v1h-1z M15,9h2v1h-2z M18,8h2v2h-2z M14,12h2v2h-2z M17,12h3v1h-3z M15,15h2v2h-2z M18,14h3v2h-3z M19,17h2v4h-2z M14,18h4v2h-4z M9,15h2v3h-2z M11,17h2v3h-2z M8,19h2v2h-2z"/>
-              </svg>
-              <div class="mk-uri" id="mkUri">vless://9b9e2706@your-tunnel.run.pinggy-free.link:34727?security=reality&amp;sni=www.amd.com&amp;fp=safari#MacVPN</div>
+
+            <div class="mk-stats4">
+              <div class="mk-stat4"><small data-i18n="msStreams">Streams</small><strong>12</strong></div>
+              <div class="mk-stat4"><small>Upload</small><strong>48 MB</strong></div>
+              <div class="mk-stat4"><small>Download</small><strong>192 MB</strong></div>
+              <div class="mk-stat4"><small data-i18n="msUptime">Uptime</small><strong>1:24:10</strong></div>
             </div>
-            <div class="mk-stats">
-              <div class="mk-stat"><small data-i18n="st1L">Masking</small><strong id="st1V">REALITY</strong></div>
-              <div class="mk-stat"><small data-i18n="st2L">Protocol</small><strong id="st2V">Vision</strong></div>
-              <div class="mk-stat"><small data-i18n="st3L">Network</small><strong>Block LAN</strong></div>
+
+            <div class="mk-grid2">
+              <div class="mk-subcard">
+                <div class="mk-subhead"><span data-i18n="mkConn">Connection</span><span id="st1V">REALITY · Vision</span></div>
+                <div class="mk-qr-wrap">
+                  <img class="mk-qr-img" src="qr-demo.svg" width="96" height="96" alt="QR code linking to MacVPN Share page" />
+                </div>
+                <div class="mk-uri" id="mkUri">vless://9b9e2706@your-tunnel.run.pinggy-free.link:34727?security=reality&amp;sni=www.amd.com&amp;fp=safari#MacVPN</div>
+              </div>
+
+              <div class="mk-subcard">
+                <div class="mk-subhead"><span data-i18n="mkClients">Clients</span><span>2</span></div>
+                <div class="mk-client">
+                  <div><strong>iPhone 16 Pro</strong><small id="st2V">Active · Block LAN</small></div>
+                  <span class="mk-dot-on" aria-hidden="true"></span>
+                </div>
+                <div class="mk-client">
+                  <div><strong>MacBook Air</strong><small data-i18n="mkReady">Ready</small></div>
+                  <span class="mk-dot-idle" aria-hidden="true"></span>
+                </div>
+                <div class="mk-add" data-i18n="mkAdd">+ Add client</div>
+              </div>
             </div>
           </div>
         </div>
@@ -401,7 +438,7 @@
         heroLead: "Start the app on your MacBook, scan the QR code from your phone anywhere in the world — traffic routes through <strong>VLESS + XTLS-REALITY</strong> or a Cloudflare Tunnel fallback straight out of your home IP.",
         copy: "Copy", copied: "Copied", ctaArm: "Download .dmg (60 MB)", ctaFeat: "View features", ctaRel: "Release notes",
         meta: "macOS 13+ · Apple Silicon (M1–M4) · No Homebrew or Python required",
-        st1L: "Masking", st2L: "Protocol", st3L: "Network",
+        mkStop: "Stop VPN", msStreams: "Streams", msUptime: "Uptime", mkConn: "Connection", mkClients: "Clients", mkReady: "Ready", mkAdd: "+ Add client",
         copyUri: "Copy URI", themeDark: "Dark", themeLight: "Light",
         howTitle: "How it works", howLead: "No router port-forwarding and no rented VPS — the tunnel punches through NAT automatically.",
         fl1T: "Phone / Remote", fl2T: "REALITY / CF Edge", fl2S: "SNI amd.com or WS TLS", fl3T: "Your Mac", fl3S: "xray / sing-box · home IP",
@@ -437,7 +474,7 @@
         heroLead: "Включаешь приложение на MacBook, сканируешь QR-код с телефона из любой точки мира — трафик идёт через <strong>VLESS + XTLS-REALITY</strong> или резервный Cloudflare-туннель прямо через твой домашний IP.",
         copy: "Копировать", copied: "Скопировано", ctaArm: "Скачать .dmg (60 МБ)", ctaFeat: "Смотреть возможности", ctaRel: "Описание релиза",
         meta: "macOS 13+ · Apple Silicon (M1–M4) · Без Homebrew и Python",
-        st1L: "Маскировка", st2L: "Протокол", st3L: "Сеть",
+        mkStop: "Остановить", msStreams: "Потоки", msUptime: "Аптайм", mkConn: "Подключение", mkClients: "Клиенты", mkReady: "Готов", mkAdd: "+ Добавить",
         copyUri: "Копировать URI", themeDark: "Тёмная", themeLight: "Светлая",
         howTitle: "Как это работает", howLead: "Никакого проброса портов на роутере и аренды VPS — туннель сам пробивает NAT.",
         fl1T: "Телефон / клиент", fl2T: "REALITY / CF Edge", fl2S: "SNI amd.com или WS TLS", fl3T: "Твой Mac", fl3S: "xray / sing-box · твой IP",
@@ -473,12 +510,12 @@
       reality: {
         status: "● ONLINE · REALITY",
         uri: "vless://9b9e2706@your-tunnel.run.pinggy-free.link:34727?security=reality&sni=www.amd.com&fp=safari#MacVPN",
-        v1: "REALITY", v2: "Vision"
+        v1: "REALITY · Vision", v2: "Active · Block LAN"
       },
       ws: {
         status: "● ONLINE · CF WS",
         uri: "vless://9b9e2706@172.64.155.209:443?type=ws&security=tls&alpn=http/1.1#MacVPN-CF",
-        v1: "CF TLS", v2: "WebSocket"
+        v1: "CF TLS · WS", v2: "Active · http/1.1"
       }
     };
     document.querySelectorAll("#protoSeg button").forEach(btn => btn.addEventListener("click", () => {
