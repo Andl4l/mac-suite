@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DropShelf — Floating Drag-and-Drop Shelf for macOS</title>
-  <meta name="description" content="Free, open-source Yoink alternative in pure Swift. Park files, folders, and text snippets on a tiny floating shelf while switching spaces on macOS." />
+  <meta name="description" content="Free, open-source Yoink alternative in pure Swift. Park files, folders, and text snippets on a tiny frosted shelf while switching spaces on macOS." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
@@ -15,7 +15,7 @@
       --border: #e4e6eb; --border-strong: #d0d4dc;
       --text: #111318; --muted: #5a6070; --subtle: #7c8291;
       --accent: #0284c7; --accent-soft: rgba(2, 132, 199, 0.12);
-      --btn-bg: #111318; --btn-fg: #ffffff;
+      --ok: #15803d; --btn-bg: #111318; --btn-fg: #ffffff;
       --shadow: 0 18px 46px rgba(17, 19, 24, 0.08);
       --mono: ui-monospace, "SF Mono", Menlo, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
@@ -26,63 +26,117 @@
         --border: #222530; --border-strong: #2f3342;
         --text: #f3f4f6; --muted: #9aa1b2; --subtle: #6e7587;
         --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14);
-        --btn-bg: #f3f4f6; --btn-fg: #0b0c10;
+        --ok: #22c55e; --btn-bg: #f3f4f6; --btn-fg: #0b0c10;
         --shadow: 0 22px 58px rgba(0, 0, 0, 0.55);
       }
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    nav { display: flex; align-items: center; justify-content: space-between; height: 66px; border-bottom: 1px solid var(--border); gap: 12px; }
-    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    nav { display: flex; align-items: center; justify-content: space-between; height: 68px; border-bottom: 1px solid var(--border); gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15.5px; flex-shrink: 0; }
+    .brand img { border-radius: 7px; }
     .nav-r { display: flex; align-items: center; gap: 16px; font-size: 13.5px; }
     .nav-r a { color: var(--muted); text-decoration: none; white-space: nowrap; }
     .nav-r a:hover { color: var(--text); }
     .lang-sel { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
-    .hero { padding: 56px 0 48px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: start; }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 32px 0; } }
+
+    .hero { padding: 56px 0 48px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 42px; align-items: start; }
+    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; padding: 32px 0; } }
     .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; font-weight: 600; }
     h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.09; letter-spacing: -0.035em; }
     .lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); }
-    .install-row { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 5px 5px 5px 14px; margin-bottom: 14px; }
+    .install-row { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 5px 5px 5px 14px; margin-bottom: 14px; max-width: 440px; }
     .install-row code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
     .copy-btn { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; flex-shrink: 0; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 17px; border-radius: 9px; font-size: 13.5px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
     .btn-p { background: var(--btn-bg); color: var(--btn-fg); }
-    .btn-s { border-color: var(--border-strong); color: var(--text); }
+    .btn-s { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+    .btn-s:hover { border-color: var(--accent); }
     .meta { margin-top: 12px; font-size: 12px; color: var(--subtle); }
-    /* Interactive Shelf Demo */
-    .demo-frame { background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 14px; padding: 16px; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
-    .demo-screen { display: flex; align-items: center; justify-content: flex-end; flex: 1; min-height: 230px; }
+
+    /* Authentic DropShelf Desktop Mockup */
+    .demo-frame {
+      --p-bg: #eef2f7; --p-bar: #f8fafc; --p-win: #ffffff; --p-row: #f1f5f9;
+      --p-border: rgba(15, 23, 42, 0.12); --p-text: #0f172a; --p-muted: #64748b;
+      background: var(--p-bg); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+    }
+    .demo-frame[data-preview="dark"] {
+      --p-bg: #11131a; --p-bar: #161822; --p-win: #1c1f2b; --p-row: #252938;
+      --p-border: rgba(255, 255, 255, 0.12); --p-text: #f1f5f9; --p-muted: #94a3b8;
+    }
+    .mac-bar { height: 24px; padding: 0 10px; border-radius: 7px; background: var(--p-bar); border: 1px solid var(--p-border); display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 11px; color: var(--p-muted); font-variant-numeric: tabular-nums; }
+    .mb-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 4px; background: rgba(56, 189, 248, 0.18); color: var(--p-text); font-weight: 700; }
+    .demo-screen { display: flex; align-items: center; justify-content: flex-end; min-height: 222px; padding: 6px 2px; }
     .demo-screen.left { justify-content: flex-start; }
-    .shelf-win { width: 256px; max-width: 100%; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 13px; padding: 13px; }
-    .sw-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .sw-head span { font-family: var(--mono); font-size: 10.5px; color: var(--subtle); font-weight: 500; }
-    .sw-list { display: grid; gap: 7px; min-height: 112px; }
-    .sw-empty { border: 1.5px dashed var(--border-strong); border-radius: 9px; display: grid; place-items: center; text-align: center; padding: 20px 10px; font-size: 12px; color: var(--subtle); }
-    .sw-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 12px; }
-    .sw-item strong { display: block; font-size: 12px; }
-    .sw-item small { color: var(--subtle); font-size: 10.5px; }
-    .sw-del { border: 0; background: transparent; color: var(--subtle); cursor: pointer; font-size: 14px; padding: 2px 5px; }
-    .sw-del:hover { color: var(--text); }
-    .demo-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .shelf-win { width: 256px; max-width: 100%; background: var(--p-win); color: var(--p-text); border: 1px solid var(--p-border); border-radius: 14px; padding: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.14); }
+    .sw-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid var(--p-border); }
+    .sw-head small { font-size: 11px; color: var(--p-muted); font-weight: 500; }
+    .sw-list { display: grid; gap: 6px; min-height: 112px; }
+    .sw-empty { border: 1.5px dashed var(--p-border); border-radius: 10px; display: grid; place-items: center; text-align: center; padding: 20px 10px; font-size: 11.5px; color: var(--p-muted); }
+    .sw-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 9px; background: var(--p-row); border: 1px solid var(--p-border); font-size: 12px; }
+    .sw-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sw-ico { width: 22px; height: 22px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--mono); font-size: 9.5px; font-weight: 700; flex-shrink: 0; }
+    .sw-item strong { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 145px; }
+    .sw-item small { color: var(--p-muted); font-size: 10px; }
+    .sw-del { border: 0; background: transparent; color: var(--p-muted); cursor: pointer; font-size: 14px; padding: 2px 5px; }
+    .sw-del:hover { color: var(--p-text); }
+    .sw-foot { margin-top: 9px; padding-top: 7px; border-top: 1px solid var(--p-border); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--p-muted); }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
     .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
     /* Specs & Sections */
     .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .spec { padding: 18px 12px; border-right: 1px solid var(--border); }
     .spec:last-child { border-right: 0; }
     .spec strong { display: block; font-size: 14px; }
     .spec span { font-size: 12px; color: var(--subtle); }
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
     section:last-of-type { border-bottom: 0; }
-    h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.025em; }
-    .sec-lead { margin: 0 0 24px; color: var(--muted); font-size: 14.5px; }
-    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .feat-card { padding: 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
-    .feat-card h3 { margin: 0 0 6px; font-size: 15px; }
-    .feat-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.025em; }
+    .sec-lead { margin: 0 0 24px; color: var(--muted); font-size: 14.5px; max-width: 600px; }
+
+    /* Tabs */
+    .tabs-bar { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 22px; overflow-x: auto; scrollbar-width: none; }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn { font-family: var(--sans); font-size: 13.5px; font-weight: 500; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+    .tab-btn[aria-selected="true"] { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
+    .tab-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .tab-panel[hidden] { display: none; }
+    .tab-panel h3 { margin: 0 0 8px; font-size: 17px; }
+    .tab-panel p { margin: 0; font-size: 14px; color: var(--muted); }
+    .kv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 9px; font-size: 13px; }
+    .kv-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .kv-row span { color: var(--muted); }
+    .kv-row code { font-family: var(--mono); font-size: 11.5px; }
+
+    /* Comparison table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: 0; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); background: var(--surface-alt); }
+    .hl { color: var(--ok); font-weight: 700; }
+
+    /* FAQ */
+    .faq-list { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+    details.faq-item { border-bottom: 1px solid var(--border); }
+    details.faq-item:last-child { border-bottom: 0; }
+    details.faq-item summary { list-style: none; cursor: pointer; padding: 15px 18px; font-size: 14.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-family: var(--mono); color: var(--subtle); }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item[open] summary { background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+    .faq-body { padding: 13px 18px 16px; font-size: 13.5px; color: var(--muted); }
+    .faq-body code { font-family: var(--mono); font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); color: var(--text); }
+
     .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 560px; margin-bottom: 16px; }
     .dl-card { display: flex; flex-direction: column; gap: 3px; padding: 15px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; }
     .dl-card:hover { border-color: var(--accent); }
@@ -91,22 +145,26 @@
     details.gk { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; background: var(--surface); font-size: 13px; max-width: 560px; }
     details.gk summary { cursor: pointer; font-weight: 600; }
     details.gk pre { margin: 8px 0 0; padding: 9px 11px; border-radius: 7px; background: var(--surface-alt); border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; overflow-x: auto; }
-    /* Cross-Promo Ring */
+
     .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .more-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 13px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .13s ease, transform .13s ease; }
     .more-card:hover { border-color: var(--text); transform: translateY(-2px); }
     .more-head { display: flex; align-items: center; gap: 10px; }
+    .more-head img { border-radius: 6px; }
     .more-head strong { font-size: 15.5px; }
     .more-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .more-card em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+
     footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
     footer a { color: var(--muted); text-decoration: none; }
-    @media (max-width: 680px) {
+    @media (max-width: 760px) { .tab-panel { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
       .wrap { padding: 0 16px; }
       .nav-r a.hide-sm { display: none; }
-      .specs, .feat-grid, .dl-grid, .more-grid { grid-template-columns: 1fr; }
-      .spec { border-right: 0; border-bottom: 1px solid var(--border); }
-      .spec:last-child { border-bottom: 0; }
+      .specs { grid-template-columns: repeat(2, 1fr); }
+      .spec:nth-child(even) { border-right: 0; }
+      .spec:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .dl-grid, .more-grid { grid-template-columns: 1fr; }
       .cta-row { flex-direction: column; }
       .cta-row .btn { width: 100%; min-height: 44px; }
     }
@@ -115,13 +173,11 @@
 <body>
   <div class="wrap">
     <nav>
-      <a class="brand" href="./">
-        <img src="favicon.svg" width="22" height="22" alt="" />
-        DropShelf
-      </a>
+      <a class="brand" href="./"><img src="favicon.svg" width="24" height="24" alt="" />DropShelf</a>
       <div class="nav-r">
         <a class="hide-sm" href="../" data-i18n="navSuite">All Apps</a>
         <a class="hide-sm" href="#features" data-i18n="navFeatures">Features</a>
+        <a class="hide-sm" href="#compare" data-i18n="navCompare">Compare</a>
         <a href="#install" data-i18n="navInstall">Install</a>
         <a href="https://github.com/Andl4l/mac-suite" target="_blank" rel="noreferrer">GitHub</a>
         <select id="langSel" class="lang-sel" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option></select>
@@ -141,39 +197,113 @@
           <a class="btn btn-p" href="https://github.com/Andl4l/mac-suite/releases/download/dropshelf-v1.0.0/DropShelf-1.0.0-arm64.dmg" data-i18n="ctaArm">Apple Silicon (.dmg)</a>
           <a class="btn btn-s" href="https://github.com/Andl4l/mac-suite/releases/download/dropshelf-v1.0.0/DropShelf-1.0.0-x86_64.dmg" data-i18n="ctaIntel">Intel Mac (.dmg)</a>
         </div>
-        <div class="meta" data-i18n="meta">MIT License · Zero telemetry · 100% offline · Pure Swift</div>
+        <div class="meta" data-i18n="meta">MIT License · Zero telemetry · 100% offline · 1.3 MB .dmg</div>
       </div>
 
-      <div class="demo-frame">
+      <div class="demo-frame" id="demoFrame" data-preview="dark">
+        <div class="mac-bar">
+          <span class="mb-badge">tray <span id="mbCount">2</span></span>
+          <span>17:20</span>
+        </div>
         <div class="demo-screen" id="demoScreen">
           <div class="shelf-win">
-            <div class="sw-head"><strong>DropShelf</strong><span id="swCount">2 items</span></div>
+            <div class="sw-head"><strong>DropShelf</strong><small id="swEdge">Right edge</small></div>
             <div class="sw-list" id="swList"></div>
+            <div class="sw-foot"><span id="swCount">2 items</span><span>Esc · Clear</span></div>
           </div>
         </div>
-        <div class="demo-bar">
+        <div class="demo-controls">
           <button class="chip" id="addFileBtn" type="button" data-i18n="addFile">+ File</button>
           <button class="chip" id="addTextBtn" type="button" data-i18n="addText">+ Snippet</button>
           <button class="chip" id="edgeBtn" type="button" data-i18n="flipEdge">Switch Edge</button>
+          <button class="chip" id="themeBtn" type="button" data-i18n="themeLight">Light</button>
           <button class="chip" id="clearBtn" type="button" data-i18n="clear">Clear</button>
         </div>
       </div>
     </header>
 
     <div class="specs">
-      <div class="spec"><strong>Pure Swift</strong><span data-i18n="sp1">No Electron or webview</span></div>
+      <div class="spec"><strong>1.3 MB .dmg</strong><span data-i18n="sp1">Pure Swift bundle</span></div>
       <div class="spec"><strong>arm64 + x86_64</strong><span data-i18n="sp2">Universal Homebrew cask</span></div>
       <div class="spec"><strong>100% Offline</strong><span data-i18n="sp3">Zero network requests</span></div>
       <div class="spec"><strong>MIT License</strong><span data-i18n="sp4">Free forever</span></div>
     </div>
 
     <section id="features">
-      <h2 data-i18n="fTitle">Why it's handy</h2>
+      <h2 data-i18n="fTitle">Inside DropShelf</h2>
       <p class="sec-lead" data-i18n="fLead">No clutter, no subscriptions, no popups begging for a Pro upgrade.</p>
-      <div class="feat-grid">
-        <div class="feat-card"><h3 data-i18n="f1T">Files, folders &amp; text</h3><p data-i18n="f1P">Drop anything into the frosted shelf, switch Spaces or fullscreen apps, and drag it right back out or double-click to reveal in Finder.</p></div>
-        <div class="feat-card"><h3 data-i18n="f2T">Left or right edge</h3><p data-i18n="f2P">Anchor the shelf to whichever side of your screen fits your setup. Dismiss with Esc or right-click the menu bar icon for quick actions.</p></div>
-        <div class="feat-card"><h3 data-i18n="f3T">Featherweight agent</h3><p data-i18n="f3P">Runs as an LSUIElement with no Dock icon, native macOS Light/Dark frosted material, and an optional Launch at Login toggle.</p></div>
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn" role="tab" id="t-shelf" aria-selected="true" aria-controls="p-shelf" data-i18n="tab1">Edge Shelf</button>
+        <button class="tab-btn" role="tab" id="t-drag" aria-selected="false" aria-controls="p-drag" tabindex="-1" data-i18n="tab2">Drag &amp; Drop</button>
+        <button class="tab-btn" role="tab" id="t-priv" aria-selected="false" aria-controls="p-priv" tabindex="-1" data-i18n="tab3">Privacy &amp; Footprint</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p-shelf" aria-labelledby="t-shelf">
+        <div>
+          <h3 data-i18n="t1H">Anchors to left or right edge across all Spaces</h3>
+          <p data-i18n="t1P">Uses a borderless floating NSPanel with macOS frosted popover material and canJoinAllSpaces behavior. Switch sides from the ellipsis menu or right-click the menu bar icon.</p>
+        </div>
+        <div class="kv-card">
+          <div class="kv-row"><span data-i18n="kPanel">Window level</span><code>.floating · borderless</code></div>
+          <div class="kv-row"><span data-i18n="kSpaces">Fullscreen Spaces</span><code>canJoinAllSpaces</code></div>
+          <div class="kv-row"><span data-i18n="kDismiss">Dismiss shortcut</span><code>Esc</code></div>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p-drag" aria-labelledby="t-drag" hidden>
+        <div>
+          <h3 data-i18n="t2H">Files, folders, and plain text snippets</h3>
+          <p data-i18n="t2P">Drop multiple items onto the shelf, switch windows, and drag them right back out into Finder, Mail, Telegram, or Slack. Double-click any file to reveal it in Finder.</p>
+        </div>
+        <div class="kv-card">
+          <div class="kv-row"><span data-i18n="kTypes">Accepted types</span><code>fileURL · plainText</code></div>
+          <div class="kv-row"><span data-i18n="kDupes">Duplicate guard</span><code>standardizedFileURL</code></div>
+          <div class="kv-row"><span data-i18n="kCopy">Quick action</span><code>Copy · Reveal · Remove</code></div>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p-priv" aria-labelledby="t-priv" hidden>
+        <div>
+          <h3 data-i18n="t3H">Zero network calls, zero Dock clutter</h3>
+          <p data-i18n="t3P">DropShelf never touches the internet and stores nothing on disk except your edge preference and optional LaunchAgent plist.</p>
+        </div>
+        <div class="kv-card">
+          <div class="kv-row"><span data-i18n="kAgent">Bundle type</span><code>LSUIElement = true</code></div>
+          <div class="kv-row"><span data-i18n="kLogin">Launch at login</span><code>com.andl4l.dropshelf.plist</code></div>
+          <div class="kv-row"><span data-i18n="kNet">Network usage</span><code>0 bytes</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2 data-i18n="cmpTitle">How it compares</h2>
+      <p class="sec-lead" data-i18n="cmpLead">Same core job as paid macOS shelf apps, minus the price tag and closed source.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="cMetric">Metric</th><th>DropShelf</th><th>Yoink</th><th>Dropover</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="cPrice">Price</td><td class="hl" data-i18n="cFree">Free (MIT)</td><td>$8.99</td><td>$4.99</td></tr>
+            <tr><td data-i18n="cSource">Source code</td><td class="hl" data-i18n="cOpen">Open source</td><td data-i18n="cClosed">Closed</td><td data-i18n="cClosed">Closed</td></tr>
+            <tr><td data-i18n="cArch">CPU support</td><td class="hl">arm64 + x86_64</td><td>Universal</td><td>Universal</td></tr>
+            <tr><td data-i18n="cTel">Telemetry</td><td class="hl" data-i18n="cNone">None</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 data-i18n="faqTitle">FAQ</h2>
+      <p class="sec-lead" data-i18n="faqLead">Short answers before installing.</p>
+      <div class="faq-list">
+        <details class="faq-item" name="faq" open>
+          <summary data-i18n="fq1Q">Does DropShelf move or copy my original files?</summary>
+          <div class="faq-body" data-i18n="fq1A">Neither — it only holds lightweight references (URLs) in memory until you drag them to their destination. Removing an item from the shelf never deletes the file on disk.</div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary data-i18n="fq2Q">Does it work on Intel Macs?</summary>
+          <div class="faq-body" data-i18n-html="fq2A">Yes. Both <code>arm64</code> and <code>x86_64</code> DMGs ship on every release, and Homebrew picks the right one automatically.</div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary data-i18n="fq3Q">Why does macOS ask about an unidentified developer?</summary>
+          <div class="faq-body" data-i18n-html="fq3A">It is signed ad-hoc without a paid Apple Developer ID. Right-click <code>DropShelf.app</code> → Open once, or run <code>xattr -cr /Applications/DropShelf.app</code>.</div>
+        </details>
       </div>
     </section>
 
@@ -188,10 +318,7 @@
           <strong>macOS Intel</strong><span>x86_64 · macOS 13+</span><em data-i18n="dlDmg">Download .dmg →</em>
         </a>
       </div>
-      <details class="gk">
-        <summary data-i18n="gkT">First launch note (ad-hoc signed)</summary>
-        <pre>xattr -cr /Applications/DropShelf.app</pre>
-      </details>
+      <details class="gk"><summary data-i18n="gkT">First launch note (ad-hoc signed)</summary><pre>xattr -cr /Applications/DropShelf.app</pre></details>
     </section>
 
     <section id="more">
@@ -201,7 +328,7 @@
         <a class="more-card" href="../snapocr/">
           <div class="more-head"><img src="../snapocr/favicon.svg" width="26" height="26" alt="" /><strong>SnapOCR</strong></div>
           <p data-i18n="m1P">Press Cmd+Shift+2, select any screen region, and copy Russian + English text offline with Apple Vision OCR.</p>
-          <em data-i18n="explore">Open SnapOCR →</em>
+          <em data-i18n="explore1">Open SnapOCR →</em>
         </a>
         <a class="more-card" href="../macvpn/">
           <div class="more-head"><img src="../macvpn/favicon.svg" width="26" height="26" alt="" /><strong>MacVPN Share</strong></div>
@@ -220,83 +347,134 @@
   <script>
     const T = {
       en: {
-        navSuite: "All Apps", navFeatures: "Features", navInstall: "Install",
+        navSuite: "All Apps", navFeatures: "Features", navCompare: "Compare", navInstall: "Install",
         eyebrow: "v1.0.0 · macOS 13+ · Apple Silicon & Intel",
         heroTitle: "A tiny floating shelf for files you're moving.",
         heroLead: "Free, open-source alternative to Yoink written in pure Swift. Park files, folders, or text snippets on the screen edge while switching apps, spaces, or fullscreen windows.",
         copy: "Copy", copied: "Copied", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
-        meta: "MIT License · Zero telemetry · 100% offline · Pure Swift",
+        meta: "MIT License · Zero telemetry · 100% offline · 1.3 MB .dmg",
         addFile: "+ File", addText: "+ Snippet", flipEdge: "Switch Edge", clear: "Clear",
-        sp1: "No Electron or webview", sp2: "Universal Homebrew cask", sp3: "Zero network requests", sp4: "Free forever",
-        fTitle: "Why it's handy", fLead: "No clutter, no subscriptions, no popups begging for a Pro upgrade.",
-        f1T: "Files, folders & text", f1P: "Drop anything into the frosted shelf, switch Spaces or fullscreen apps, and drag it right back out or double-click to reveal in Finder.",
-        f2T: "Left or right edge", f2P: "Anchor the shelf to whichever side of your screen fits your setup. Dismiss with Esc or right-click the menu bar icon for quick actions.",
-        f3T: "Featherweight agent", f3P: "Runs as an LSUIElement with no Dock icon, native macOS Light/Dark frosted material, and an optional Launch at Login toggle.",
+        themeLight: "Light", themeDark: "Dark",
+        edgeR: "Right edge", edgeL: "Left edge",
+        sp1: "Pure Swift bundle", sp2: "Universal Homebrew cask", sp3: "Zero network requests", sp4: "Free forever",
+        fTitle: "Inside DropShelf", fLead: "No clutter, no subscriptions, no popups begging for a Pro upgrade.",
+        tab1: "Edge Shelf", tab2: "Drag & Drop", tab3: "Privacy & Footprint",
+        t1H: "Anchors to left or right edge across all Spaces",
+        t1P: "Uses a borderless floating NSPanel with macOS frosted popover material and canJoinAllSpaces behavior. Switch sides from the ellipsis menu or right-click the menu bar icon.",
+        kPanel: "Window level", kSpaces: "Fullscreen Spaces", kDismiss: "Dismiss shortcut",
+        t2H: "Files, folders, and plain text snippets",
+        t2P: "Drop multiple items onto the shelf, switch windows, and drag them right back out into Finder, Mail, Telegram, or Slack. Double-click any file to reveal it in Finder.",
+        kTypes: "Accepted types", kDupes: "Duplicate guard", kCopy: "Quick action",
+        t3H: "Zero network calls, zero Dock clutter",
+        t3P: "DropShelf never touches the internet and stores nothing on disk except your edge preference and optional LaunchAgent plist.",
+        kAgent: "Bundle type", kLogin: "Launch at login", kNet: "Network usage",
+        cmpTitle: "How it compares", cmpLead: "Same core job as paid macOS shelf apps, minus the price tag and closed source.",
+        cMetric: "Metric", cPrice: "Price", cFree: "Free (MIT)", cSource: "Source code", cOpen: "Open source", cClosed: "Closed", cArch: "CPU support", cTel: "Telemetry", cNone: "None",
+        faqTitle: "FAQ", faqLead: "Short answers before installing.",
+        fq1Q: "Does DropShelf move or copy my original files?", fq1A: "Neither — it only holds lightweight references (URLs) in memory until you drag them to their destination. Removing an item from the shelf never deletes the file on disk.",
+        fq2Q: "Does it work on Intel Macs?", fq2A: "Yes. Both <code>arm64</code> and <code>x86_64</code> DMGs ship on every release, and Homebrew picks the right one automatically.",
+        fq3Q: "Why does macOS ask about an unidentified developer?", fq3A: "It is signed ad-hoc without a paid Apple Developer ID. Right-click <code>DropShelf.app</code> → Open once, or run <code>xattr -cr /Applications/DropShelf.app</code>.",
         iTitle: "Install DropShelf", iLead: "Homebrew automatically selects Apple Silicon or Intel, or grab the DMG directly.", dlDmg: "Download .dmg →",
         gkT: "First launch note (ad-hoc signed)",
         moreTitle: "More utilities by Andl4l", moreLead: "Same clean native approach — tiny binaries, zero telemetry, one Homebrew tap.",
         m1P: "Press Cmd+Shift+2, select any screen region, and copy Russian + English text offline with Apple Vision OCR.",
         m2P: "Turn your Mac into a private VLESS + REALITY or WebSocket relay with instant QR codes for mobile clients.",
-        explore: "Open SnapOCR →", explore2: "Open MacVPN Share →"
+        explore1: "Open SnapOCR →", explore2: "Open MacVPN Share →"
       },
       ru: {
-        navSuite: "Все утилиты", navFeatures: "Фичи", navInstall: "Скачать",
+        navSuite: "Все утилиты", navFeatures: "Фичи", navCompare: "Сравнение", navInstall: "Скачать",
         eyebrow: "v1.0.0 · macOS 13+ · Apple Silicon и Intel",
         heroTitle: "Крошечная полка сбоку экрана для перетаскивания файлов.",
         heroLead: "Бесплатный open-source аналог Yoink на чистом Swift. Бросай туда файлы, папки и куски текста, пока переключаешься между окнами и рабочими столами.",
         copy: "Копировать", copied: "Скопировано", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
-        meta: "MIT License · Без телеметрии · 100% офлайн · Чистый Swift",
+        meta: "MIT License · Без телеметрии · 100% офлайн · 1.3 МБ .dmg",
         addFile: "+ Файл", addText: "+ Текст", flipEdge: "Сменить край", clear: "Очистить",
-        sp1: "Без Electron и webview", sp2: "Универсальный cask", sp3: "Ноль сетевых запросов", sp4: "Бесплатно навсегда",
-        fTitle: "Чем удобна", fLead: "Никаких подписок, рекламы и окон с просьбой купить Pro.",
-        f1T: "Файлы, папки и текст", f1P: "Кидаешь всё на матовую полку, меняешь рабочий стол или полноэкранное окно и вытаскиваешь обратно. Двойной клик показывает файл в Finder.",
-        f2T: "Левый или правый край", f2P: "Крепи полку к удобному краю экрана. Закрывается по Esc или правому клику по иконке в меню-баре.",
-        f3T: "Невесомый агент", f3P: "Работает без иконки в Dock (LSUIElement), подстраивается под светлую и тёмную тему, есть автозапуск при входе.",
+        themeLight: "Светлая", themeDark: "Тёмная",
+        edgeR: "Правый край", edgeL: "Левый край",
+        sp1: "Чистый Swift", sp2: "Универсальный cask", sp3: "Ноль сетевых запросов", sp4: "Бесплатно навсегда",
+        fTitle: "Что внутри DropShelf", fLead: "Никаких подписок, рекламы и окон с просьбой купить Pro.",
+        tab1: "Полка у края", tab2: "Drag & Drop", tab3: "Приватность и вес",
+        t1H: "Работает на левом или правом краю поверх всех рабочих столов",
+        t1P: "Использует плавающую панель NSPanel без рамок с матовым стеклом и флагом canJoinAllSpaces. Край меняется прямо в меню или правым кликом по иконке в баре.",
+        kPanel: "Уровень окна", kSpaces: "Полноэкранные столы", kDismiss: "Закрыть",
+        t2H: "Файлы, папки и куски текста",
+        t2P: "Скидывай сразу пачку элементов, меняй окна и вытаскивай обратно в Finder, Mail, Telegram или Slack. Двойной клик показывает файл в Finder.",
+        kTypes: "Типы данных", kDupes: "Защита от дублей", kCopy: "Быстрые действия",
+        t3H: "Ноль сети, ноль мусора в Dock",
+        t3P: "DropShelf вообще не ходит в интернет и ничего не пишет на диск, кроме выбранного края и опционального LaunchAgent.",
+        kAgent: "Тип пакета", kLogin: "Автозапуск", kNet: "Трафик",
+        cmpTitle: "Сравнение", cmpLead: "Та же задача, что у платных полок для Mac — но бесплатно и с открытым кодом.",
+        cMetric: "Параметр", cPrice: "Цена", cFree: "Бесплатно (MIT)", cSource: "Исходники", cOpen: "Открытые", cClosed: "Закрытые", cArch: "Процессоры", cTel: "Телеметрия", cNone: "Нет",
+        faqTitle: "Частые вопросы", faqLead: "Коротко перед установкой.",
+        fq1Q: "DropShelf перемещает или копирует оригиналы?", fq1A: "Ни то, ни другое — в памяти держатся только ссылки (URL). Удаление элемента с полки никогда не стирает файл с диска.",
+        fq2Q: "Работает ли на Intel Mac?", fq2A: "Да. В каждом релизе есть <code>arm64</code> и <code>x86_64</code>, Homebrew сам ставит нужную.",
+        fq3Q: "Почему macOS предупреждает о разработчике?", fq3A: "Ad-hoc подпись без платного Apple Developer ID. Правый клик по <code>DropShelf.app</code> → Открыть, или <code>xattr -cr /Applications/DropShelf.app</code>.",
         iTitle: "Установить DropShelf", iLead: "Homebrew сам подберёт образ под Apple Silicon или Intel, либо скачай DMG напрямую.", dlDmg: "Скачать .dmg →",
         gkT: "Первый запуск (ad-hoc подпись)",
         moreTitle: "Ещё утилиты от Andl4l", moreLead: "Тот же подход — крошечный вес, без телеметрии, один Homebrew tap.",
         m1P: "Жмёшь Cmd+Shift+2, выделяешь область экрана и сразу копируешь русский и английский текст офлайн через Apple Vision.",
         m2P: "Поднимает приватный VPN-релей (VLESS + REALITY / WebSocket) прямо на Mac с готовым QR-кодом для телефона.",
-        explore: "Открыть SnapOCR →", explore2: "Открыть MacVPN Share →"
+        explore1: "Открыть SnapOCR →", explore2: "Открыть MacVPN Share →"
       }
     };
-    const sel = document.getElementById("langSel");
-    let lang = "en";
-    function apply(l) {
-      lang = T[l] ? l : "en";
-      document.documentElement.lang = lang;
-      sel.value = lang;
-      document.querySelectorAll("[data-i18n]").forEach(el => { if (T[lang][el.dataset.i18n]) el.textContent = T[lang][el.dataset.i18n]; });
-      render();
-    }
-    const sampleFiles = [
-      { t: "design-spec.pdf", s: "2.4 MB" },
-      { t: "screenshot-1420.png", s: "840 KB" },
-      { t: "invoice-dec.pdf", s: "312 KB" },
-      { t: "archive.zip", s: "14.2 MB" }
-    ];
-    let idx = 2;
-    let items = [{ t: "design-spec.pdf", s: "2.4 MB" }, { t: "screenshot-1420.png", s: "840 KB" }];
+    const frame = document.getElementById("demoFrame");
+    const themeBtn = document.getElementById("themeBtn");
+    const swScreen = document.getElementById("demoScreen");
+    const swEdge = document.getElementById("swEdge");
     const swList = document.getElementById("swList");
     const swCount = document.getElementById("swCount");
+    const mbCount = document.getElementById("mbCount");
+    const sel = document.getElementById("langSel");
+    let lang = "en";
+    const sampleFiles = [
+      { ext: "PDF", t: "design-spec.pdf", s: "2.4 MB" },
+      { ext: "PNG", t: "screenshot-1420.png", s: "840 KB" },
+      { ext: "PDF", t: "invoice-dec.pdf", s: "312 KB" },
+      { ext: "ZIP", t: "release-assets.zip", s: "14.2 MB" }
+    ];
+    let idx = 2;
+    let items = [sampleFiles[0], sampleFiles[1]];
     function render() {
-      swCount.textContent = lang === "ru" ? `${items.length} шт.` : `${items.length} item${items.length === 1 ? "" : "s"}`;
+      mbCount.textContent = items.length;
+      swCount.textContent = lang === "ru" ? (items.length + " шт.") : (items.length + " item" + (items.length === 1 ? "" : "s"));
+      swEdge.textContent = swScreen.classList.contains("left") ? T[lang].edgeL : T[lang].edgeR;
       if (!items.length) {
-        swList.innerHTML = `<div class="sw-empty">${lang === "ru" ? "Полка пуста — нажми + Файл" : "Shelf is empty — click + File"}</div>`;
+        swList.innerHTML = "<div class=\"sw-empty\">" + (lang === "ru" ? "Полка пуста — нажми + Файл" : "Shelf is empty — click + File") + "</div>";
         return;
       }
       swList.innerHTML = items.map((it, i) =>
-        `<div class="sw-item"><div><strong>${it.t}</strong><small>${it.s}</small></div><button class="sw-del" data-i="${i}" aria-label="Remove">×</button></div>`
+        "<div class=\"sw-item\"><div class=\"sw-item-left\"><span class=\"sw-ico\">" + it.ext + "</span><div><strong>" + it.t + "</strong><small>" + it.s + "</small></div></div><button class=\"sw-del\" data-i=\"" + i + "\" aria-label=\"Remove\">×</button></div>"
       ).join("");
       swList.querySelectorAll(".sw-del").forEach(b => b.addEventListener("click", () => { items.splice(+b.dataset.i, 1); render(); }));
     }
+    function updateThemeBtn() { themeBtn.textContent = frame.dataset.preview === "dark" ? T[lang].themeLight : T[lang].themeDark; }
+    function apply(l) {
+      lang = T[l] ? l : "en"; document.documentElement.lang = lang; sel.value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (T[lang][el.dataset.i18n]) el.textContent = T[lang][el.dataset.i18n]; });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => { if (T[lang][el.dataset.i18nHtml]) el.innerHTML = T[lang][el.dataset.i18nHtml]; });
+      updateThemeBtn(); render();
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) frame.dataset.preview = "light";
+    themeBtn.addEventListener("click", () => { frame.dataset.preview = frame.dataset.preview === "dark" ? "light" : "dark"; updateThemeBtn(); });
     document.getElementById("addFileBtn").addEventListener("click", () => { items.unshift(sampleFiles[idx++ % sampleFiles.length]); if (items.length > 5) items.pop(); render(); });
-    document.getElementById("addTextBtn").addEventListener("click", () => { items.unshift({ t: "https://andl4l.github.io/...", s: lang === "ru" ? "29 симв." : "29 chars" }); if (items.length > 5) items.pop(); render(); });
-    document.getElementById("edgeBtn").addEventListener("click", (e) => { const sc = document.getElementById("demoScreen"); sc.classList.toggle("left"); e.target.classList.toggle("active"); });
+    document.getElementById("addTextBtn").addEventListener("click", () => { items.unshift({ ext: "TXT", t: "https://andl4l.github.io/...", s: lang === "ru" ? "29 симв." : "29 chars" }); if (items.length > 5) items.pop(); render(); });
+    document.getElementById("edgeBtn").addEventListener("click", (e) => { swScreen.classList.toggle("left"); e.target.classList.toggle("active"); render(); });
     document.getElementById("clearBtn").addEventListener("click", () => { items = []; render(); });
     document.getElementById("copyBtn").addEventListener("click", async (e) => {
-      await navigator.clipboard.writeText(document.getElementById("brewCmd").textContent);
-      e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1300);
+      try { await navigator.clipboard.writeText(document.getElementById("brewCmd").textContent); } catch {}
+      e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1200);
+    });
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => { const a = t === tab; t.setAttribute("aria-selected", a ? "true" : "false"); t.tabIndex = a ? 0 : -1; });
+        panels.forEach(p => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
+      });
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); tabs[(i + 1) % tabs.length].click(); tabs[(i + 1) % tabs.length].focus(); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); tabs[(i - 1 + tabs.length) % tabs.length].click(); tabs[(i - 1 + tabs.length) % tabs.length].focus(); }
+      });
     });
     const saved = localStorage.getItem("suite_lang");
     apply(saved || ((navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en"));

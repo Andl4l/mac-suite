@@ -3,112 +3,223 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MacVPN Share — Private VLESS + REALITY Relay on macOS</title>
-  <meta name="description" content="Turn your Apple Silicon Mac into a private VLESS + XTLS-REALITY or WebSocket VPN relay with instant QR code sharing for mobile clients." />
+  <title>MacVPN Share — Private VLESS + REALITY VPN Server on macOS</title>
+  <meta name="description" content="Turn your Apple Silicon Mac into a personal VPN exit node with VLESS + XTLS-REALITY (Pinggy) or Cloudflare Tunnel fallback. Bundled xray, sing-box, and cloudflared." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fff9f6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)" />
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #fafafa; --surface: #ffffff; --surface-alt: #f3f4f6;
-      --border: #e4e6eb; --border-strong: #d0d4dc;
-      --text: #111318; --muted: #5a6070; --subtle: #7c8291;
-      --accent: #0d9488; --accent-soft: rgba(13, 148, 136, 0.12);
-      --btn-bg: #111318; --btn-fg: #ffffff;
-      --shadow: 0 18px 46px rgba(17, 19, 24, 0.08);
-      --mono: ui-monospace, "SF Mono", Menlo, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+      --bg: #fff9f6;
+      --surface: #ffffff;
+      --surface-alt: #f6ede6;
+      --border: #e8dbd1;
+      --border-strong: #d8c7ba;
+      --text: #11111b;
+      --muted: #5c5f77;
+      --subtle: #787b92;
+      --accent: #d97757;
+      --accent-dark: #b95236;
+      --accent-soft: rgba(217, 119, 87, 0.12);
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --btn-fg: #ffffff;
+      --shadow: 0 18px 48px rgba(17, 17, 27, 0.08);
+      --mono: ui-monospace, "SF Mono", "JetBrainsMono Nerd Font", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b0c10; --surface: #12141b; --surface-alt: #181b24;
-        --border: #222530; --border-strong: #2f3342;
-        --text: #f3f4f6; --muted: #9aa1b2; --subtle: #6e7587;
-        --accent: #2dd4bf; --accent-soft: rgba(45, 212, 191, 0.14);
-        --btn-bg: #f3f4f6; --btn-fg: #0b0c10;
-        --shadow: 0 22px 58px rgba(0, 0, 0, 0.55);
+        --bg: #1e1e2e;
+        --surface: #252538;
+        --surface-alt: #2e2e44;
+        --border: #3e4056;
+        --border-strong: #4e516c;
+        --text: #cdd6f4;
+        --muted: #a6adc8;
+        --subtle: #7f849c;
+        --accent: #cba6f7;
+        --accent-dark: #b48ef0;
+        --accent-soft: rgba(203, 166, 247, 0.14);
+        --ok: #a6e3a1;
+        --ok-bg: rgba(166, 227, 161, 0.14);
+        --btn-fg: #11111b;
+        --shadow: 0 22px 58px rgba(0, 0, 0, 0.42);
       }
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    nav { display: flex; align-items: center; justify-content: space-between; height: 66px; border-bottom: 1px solid var(--border); gap: 12px; }
-    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0; overflow-x: clip;
+      font-family: var(--sans);
+      background:
+        radial-gradient(880px 460px at 10% -4%, var(--accent-soft), transparent 65%),
+        radial-gradient(680px 380px at 92% 6%, var(--accent-soft), transparent 60%),
+        var(--bg);
+      color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav { display: flex; align-items: center; justify-content: space-between; height: 68px; border-bottom: 1px solid var(--border); gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; flex-shrink: 0; }
+    .brand img { border-radius: 7px; }
     .nav-r { display: flex; align-items: center; gap: 16px; font-size: 13.5px; }
-    .nav-r a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+    .nav-r a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .12s ease; }
     .nav-r a:hover { color: var(--text); }
     .lang-sel { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
-    .hero { padding: 56px 0 48px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: start; }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 32px 0; } }
-    .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; font-weight: 600; }
-    h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.09; letter-spacing: -0.035em; }
-    .lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); }
-    .install-row { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 5px 5px 5px 14px; margin-bottom: 14px; }
+
+    /* Hero */
+    .hero { padding: 56px 0 48px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 44px; align-items: center; }
+    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; padding: 32px 0; gap: 32px; } }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-family: var(--mono); font-size: 11.5px; font-weight: 700; margin-bottom: 16px; }
+    @media (prefers-color-scheme: dark) { .pill { color: var(--accent); } }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    h1 { margin: 0 0 16px; font-size: clamp(31px, 4.6vw, 46px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; }
+    .lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); max-width: 480px; }
+    .install-row { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 11px; padding: 5px 5px 5px 14px; margin-bottom: 14px; max-width: 450px; }
     .install-row code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
-    .copy-btn { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; flex-shrink: 0; }
+    .copy-btn { font-family: var(--sans); font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; flex-shrink: 0; }
+    .copy-btn:hover { border-color: var(--accent); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
-    .btn-p { background: var(--btn-bg); color: var(--btn-fg); }
-    .btn-s { border-color: var(--border-strong); color: var(--text); }
-    .meta { margin-top: 12px; font-size: 12px; color: var(--subtle); }
-    /* Interactive VPN Demo */
-    .vpn-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); display: grid; gap: 14px; }
-    .vpn-head { display: flex; justify-content: space-between; align-items: center; }
-    .badge-on { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
-    .proto-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
-    .proto-seg button { padding: 7px 8px; font-size: 11.5px; font-weight: 600; border: 0; background: var(--surface-alt); color: var(--muted); cursor: pointer; }
-    .proto-seg button.active { background: var(--accent); color: #042f2e; }
-    .qr-row { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
-    .qr-box { width: 76px; height: 76px; flex-shrink: 0; border-radius: 8px; background: #fff; padding: 6px; display: grid; place-items: center; }
-    .qr-meta { min-width: 0; flex: 1; font-size: 12px; }
-    .qr-meta strong { display: block; margin-bottom: 4px; }
-    .qr-uri { font-family: var(--mono); font-size: 10.5px; color: var(--subtle); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    /* Specs & Sections */
-    .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .spec { padding: 18px 12px; border-right: 1px solid var(--border); }
-    .spec:last-child { border-right: 0; }
-    .spec strong { display: block; font-size: 14px; }
-    .spec span { font-size: 12px; color: var(--subtle); }
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 11px; font-size: 14px; font-weight: 700; text-decoration: none; border: 1px solid transparent; transition: background .12s ease, border-color .12s ease; }
+    .btn-p { background: var(--accent); color: var(--btn-fg); }
+    .btn-p:hover { background: var(--accent-dark); }
+    .btn-s { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-s:hover { border-color: var(--accent); }
+    .meta { margin-top: 13px; font-size: 12px; color: var(--subtle); }
+
+    /* Authentic MacVPN Share App Mockup */
+    .mk-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .mockup {
+      --m-bg: #fff9f6; --m-card: #ffffff; --m-surf: #f7efe9; --m-border: #e9ddd4;
+      --m-text: #11111b; --m-muted: #6c6f85; --m-accent: #d97757;
+      --m-ok: #15803d; --m-ok-bg: #dcfce7;
+      background: var(--m-card); color: var(--m-text);
+      border: 1px solid var(--m-border); border-radius: 20px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .mockup[data-preview="dark"] {
+      --m-bg: #1e1e2e; --m-card: #242436; --m-surf: #313244; --m-border: #45475a;
+      --m-text: #cdd6f4; --m-muted: #a6adc8; --m-accent: #cba6f7;
+      --m-ok: #a6e3a1; --m-ok-bg: rgba(166, 227, 161, 0.14);
+    }
+    .mk-bar { display: flex; align-items: center; gap: 7px; padding: 11px 15px; background: var(--m-surf); border-bottom: 1px solid var(--m-border); }
+    .mk-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mk-dot.r { background: #ff5f57; } .mk-dot.y { background: #febc2e; } .mk-dot.g { background: #28c840; }
+    .mk-title { margin: 0 auto; padding-right: 34px; font-size: 12px; font-weight: 600; color: var(--m-muted); }
+    .mk-body { padding: 18px; display: flex; flex-direction: column; gap: 13px; background: var(--m-bg); }
+    .mk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mk-head strong { font-size: 14.5px; }
+    .mk-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--m-ok-bg); color: var(--m-ok); font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; }
+    .mk-qr-card { background: var(--m-surf); border: 1px dashed var(--m-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .mk-qr { width: 128px; height: 128px; background: #fff; border-radius: 11px; padding: 9px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10); }
+    .mk-uri { width: 100%; font-family: var(--mono); font-size: 10px; padding: 7px 9px; border-radius: 8px; background: var(--m-card); border: 1px solid var(--m-border); color: var(--m-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mk-stat { background: var(--m-surf); border: 1px solid var(--m-border); border-radius: 10px; padding: 8px 6px; text-align: center; }
+    .mk-stat small { display: block; font-size: 10px; color: var(--m-muted); }
+    .mk-stat strong { font-size: 12.5px; color: var(--m-text); }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+    @media (max-width: 840px) { .demo-controls { justify-content: flex-start; } }
+    .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: var(--surface); }
+    .seg button, .toggle-chip { font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 6px 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+    .seg button.active { background: var(--accent); color: var(--btn-fg); }
+    .toggle-chip { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); }
+
+    /* Sections */
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
     section:last-of-type { border-bottom: 0; }
-    h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.025em; }
-    .sec-lead { margin: 0 0 24px; color: var(--muted); font-size: 14.5px; }
-    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .feat-card { padding: 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
-    .feat-card h3 { margin: 0 0 6px; font-size: 15px; }
+    h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.025em; font-weight: 800; }
+    .sec-lead { margin: 0 0 26px; color: var(--muted); font-size: 14.5px; max-width: 600px; }
+
+    /* Traffic Flow */
+    .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .flow-node { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 10px; text-align: center; }
+    .flow-node strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .flow-node span { font-size: 12px; color: var(--muted); }
+    .flow-arrow { font-weight: 800; font-size: 20px; color: var(--accent); text-align: center; }
+
+    /* Steps & Features */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .step-num { width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-dark); font-family: var(--mono); font-weight: 800; font-size: 13px; display: grid; place-items: center; margin-bottom: 12px; }
+    @media (prefers-color-scheme: dark) { .step-num { color: var(--accent); } }
+    .step h3 { margin: 0 0 6px; font-size: 16px; }
+    .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .feat-card { padding: 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+    .feat-card h3 { margin: 0 0 6px; font-size: 15.5px; }
     .feat-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    details.gk { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; background: var(--surface); font-size: 13px; max-width: 560px; }
+
+    /* Named tunnel banner */
+    .banner { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: center; }
+    .banner h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.02em; }
+    .banner p { margin: 0; font-size: 14px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .chip-tag { padding: 6px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; }
+
+    /* FAQ */
+    .faq-list { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+    details.faq-item { border-bottom: 1px solid var(--border); }
+    details.faq-item:last-child { border-bottom: 0; }
+    details.faq-item summary { list-style: none; cursor: pointer; padding: 15px 18px; font-size: 14.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-family: var(--mono); font-size: 16px; color: var(--subtle); }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item[open] summary { background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+    .faq-body { padding: 14px 18px 16px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .faq-body code { font-family: var(--mono); font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); color: var(--text); }
+
+    /* Install */
+    .install-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; padding: 28px; display: grid; gap: 14px; max-width: 680px; }
+    .install-box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .apps-list { font-size: 12.5px; color: var(--muted); }
+    .apps-list code { background: var(--surface-alt); border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; font-family: var(--mono); font-size: 11.5px; color: var(--text); }
+    details.gk { border: 1px solid var(--border); border-radius: 11px; padding: 11px 14px; background: var(--surface-alt); font-size: 13px; }
     details.gk summary { cursor: pointer; font-weight: 600; }
-    details.gk pre { margin: 8px 0 0; padding: 9px 11px; border-radius: 7px; background: var(--surface-alt); border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; overflow-x: auto; }
+    details.gk pre { margin: 8px 0 0; padding: 9px 11px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; overflow-x: auto; }
+
+    /* Cross-promo */
     .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .more-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 13px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .13s ease, transform .13s ease; }
-    .more-card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .more-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .13s ease, transform .13s ease; }
+    .more-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .more-head { display: flex; align-items: center; gap: 10px; }
     .more-head strong { font-size: 15.5px; }
     .more-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .more-card em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .more-card em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--accent-dark); }
+    @media (prefers-color-scheme: dark) { .more-card em { color: var(--accent); } }
+
     footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
     footer a { color: var(--muted); text-decoration: none; }
-    @media (max-width: 680px) {
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 780px) {
+      .flow { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); }
+      .steps, .feat-grid, .banner, .more-grid { grid-template-columns: 1fr; }
+      .chips { justify-content: flex-start; }
+    }
+    @media (max-width: 600px) {
       .wrap { padding: 0 16px; }
       .nav-r a.hide-sm { display: none; }
-      .specs, .feat-grid, .more-grid { grid-template-columns: 1fr; }
-      .spec { border-right: 0; border-bottom: 1px solid var(--border); }
-      .spec:last-child { border-bottom: 0; }
       .cta-row { flex-direction: column; }
       .cta-row .btn { width: 100%; min-height: 44px; }
+      .install-box { padding: 20px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav>
-      <a class="brand" href="./"><img src="favicon.svg" width="22" height="22" alt="" />MacVPN Share</a>
+      <a class="brand" href="./"><img src="favicon.svg" width="26" height="26" alt="" />MacVPN Share</a>
       <div class="nav-r">
         <a class="hide-sm" href="../" data-i18n="navSuite">All Apps</a>
+        <a class="hide-sm" href="#how" data-i18n="navHow">How it works</a>
         <a class="hide-sm" href="#features" data-i18n="navFeatures">Features</a>
-        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="#install" data-i18n="navInstall">Download</a>
         <a href="https://github.com/Andl4l/mac-suite" target="_blank" rel="noreferrer">GitHub</a>
         <select id="langSel" class="lang-sel" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option></select>
       </div>
@@ -116,76 +227,154 @@
 
     <header class="hero">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">v2.0.0 · macOS 13+ · Apple Silicon</div>
-        <h1 data-i18n="heroTitle">Turn your Mac into a private VPN relay in one click.</h1>
-        <p class="lead" data-i18n="heroLead">Self-contained desktop app bundling xray, sing-box, and cloudflared. Share your Mac's IP over VLESS + XTLS-REALITY or WebSocket TLS with instant QR codes for Happ, v2rayNG, and Shadowrocket.</p>
+        <div class="pill"><span class="pill-dot"></span><span data-i18n="pill">v2.0 · Apple Silicon · All engines bundled</span></div>
+        <h1 data-i18n="heroTitle">Your Mac as a personal VPN server in 1 click.</h1>
+        <p class="lead" data-i18n-html="heroLead">Start the app on your MacBook, scan the QR code from your phone anywhere in the world — traffic routes through <strong>VLESS + XTLS-REALITY</strong> or a Cloudflare Tunnel fallback straight out of your home IP.</p>
         <div class="install-row">
           <code id="brewCmd">brew install --cask Andl4l/tap/macvpn-share</code>
           <button class="copy-btn" id="copyBtn" type="button" data-i18n="copy">Copy</button>
         </div>
         <div class="cta-row">
           <a class="btn btn-p" href="https://github.com/Andl4l/mac-suite/releases/download/macvpn-v2.0.0/MacVPN-Share-2.0-arm64.dmg" data-i18n="ctaArm">Download .dmg (60 MB)</a>
-          <a class="btn btn-s" href="https://github.com/Andl4l/mac-suite/releases/tag/macvpn-v2.0.0" target="_blank" rel="noreferrer" data-i18n="ctaRel">Release Notes</a>
+          <a class="btn btn-s" href="#features" data-i18n="ctaFeat">View features</a>
         </div>
-        <div class="meta" data-i18n="meta">Bundled xray · sing-box · cloudflared · Dark &amp; Light UI</div>
+        <div class="meta" data-i18n="meta">macOS 13+ · Apple Silicon (M1–M4) · No Homebrew or Python required</div>
       </div>
 
-      <div class="vpn-card">
-        <div class="vpn-head"><strong>MacVPN Share</strong><span class="badge-on">● Active</span></div>
-        <div class="proto-seg" id="protoSeg">
-          <button type="button" data-p="reality" class="active">VLESS + REALITY</button>
-          <button type="button" data-p="ws">VLESS + WS (CF)</button>
+      <div class="mk-wrap">
+        <div class="mockup" id="mkWin" data-preview="light" aria-label="MacVPN Share app preview">
+          <div class="mk-bar">
+            <span class="mk-dot r"></span>
+            <span class="mk-dot y"></span>
+            <span class="mk-dot g"></span>
+            <span class="mk-title">MacVPN Share</span>
+          </div>
+          <div class="mk-body">
+            <div class="mk-head">
+              <strong>Personal Exit Node</strong>
+              <span class="mk-status" id="mkStatus">● ONLINE · REALITY</span>
+            </div>
+            <div class="mk-qr-card">
+              <svg class="mk-qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">
+                <rect width="21" height="21" fill="#fff"/>
+                <path fill="#11111b" d="M0,0h7v7h-7z M1,1v5h5v-5z M2,2h3v3h-3z M14,0h7v7h-7z M15,1v5h5v-5z M16,2h3v3h-3z M0,14h7v7h-7z M1,15v5h5v-5z M2,16h3v3h-3z M9,1h2v2h-2z M8,4h1v2h-1z M10,4h2v1h-2z M12,2h1v3h-1z M1,9h2v1h-2z M4,8h2v2h-2z M8,8h5v5h-5z M9,9v3h3v-3z M10,10h1v1h-1z M15,9h2v1h-2z M18,8h2v2h-2z M14,12h2v2h-2z M17,12h3v1h-3z M15,15h2v2h-2z M18,14h3v2h-3z M19,17h2v4h-2z M14,18h4v2h-4z M9,15h2v3h-2z M11,17h2v3h-2z M8,19h2v2h-2z"/>
+              </svg>
+              <div class="mk-uri" id="mkUri">vless://9b9e2706@your-tunnel.run.pinggy-free.link:34727?security=reality&amp;sni=www.amd.com&amp;fp=safari#MacVPN</div>
+            </div>
+            <div class="mk-stats">
+              <div class="mk-stat"><small data-i18n="st1L">Masking</small><strong id="st1V">REALITY</strong></div>
+              <div class="mk-stat"><small data-i18n="st2L">Protocol</small><strong id="st2V">Vision</strong></div>
+              <div class="mk-stat"><small data-i18n="st3L">Network</small><strong>Block LAN</strong></div>
+            </div>
+          </div>
         </div>
-        <div class="qr-row">
-          <div class="qr-box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="60" height="60" fill="#111318">
-              <path d="M2 2h7v7H2V2zm2 2v3h3V4H4zm11-2h7v7h-7V2zm2 2v3h3V4h-3zM2 15h7v7H2v-7zm2 2v3h3v-3H4zm7-15h2v4h-2V2zm0 6h2v3h-2V8zm3 3h2v2h-2v-2zm3 0h5v2h-5v-2zm-6 2h2v3h-2v-3zm3 2h3v2h-3v-2zm4 0h3v5h-2v-3h-1v-2zm-7 4h2v3h-2v-3zm3 1h3v2h-3v-2zm5 0h2v2h-2v-2z"/>
-            </svg>
+        <div class="demo-controls">
+          <div class="seg" id="protoSeg">
+            <button type="button" data-p="reality" class="active">REALITY</button>
+            <button type="button" data-p="ws">CF WS</button>
           </div>
-          <div class="qr-meta">
-            <strong id="qrLabel">Pinggy TCP · www.amd.com · fp=safari</strong>
-            <div class="qr-uri" id="qrUri">vless://uuid@tcp.free.pinggy.io:443?security=reality&amp;sni=www.amd.com&amp;fp=safari</div>
-            <button class="copy-btn" id="copyUriBtn" type="button" style="margin-top:8px;" data-i18n="copyLink">Copy Link</button>
-          </div>
+          <button type="button" class="toggle-chip" id="copyUriBtn" data-i18n="copyUri">Copy URI</button>
+          <button type="button" class="toggle-chip" id="themeBtn" data-i18n="themeDark">Dark</button>
         </div>
       </div>
     </header>
 
-    <div class="specs">
-      <div class="spec"><strong>VLESS + REALITY</strong><span data-i18n="sp1">Pinggy TCP relay</span></div>
-      <div class="spec"><strong>WS + Trojan</strong><span data-i18n="sp2">Cloudflare Tunnel fallback</span></div>
-      <div class="spec"><strong>All-in-one DMG</strong><span data-i18n="sp3">Zero extra installs</span></div>
-      <div class="spec"><strong>Auto Theme</strong><span data-i18n="sp4">Syncs with macOS</span></div>
-    </div>
+    <section id="how">
+      <h2 data-i18n="howTitle">How it works</h2>
+      <p class="sec-lead" data-i18n="howLead">No router port-forwarding and no rented VPS — the tunnel punches through NAT automatically.</p>
+      <div class="flow">
+        <div class="flow-node"><strong data-i18n="fl1T">Phone / Remote</strong><span>Happ / V2Box / v2rayNG</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><strong data-i18n="fl2T">REALITY / CF Edge</strong><span data-i18n="fl2S">SNI amd.com or WS TLS</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><strong data-i18n="fl3T">Your Mac</strong><span data-i18n="fl3S">xray / sing-box · home IP</span></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3 data-i18n="s1T">Drag the .app</h3><p data-i18n-html="s1P">Open the DMG and drag <strong>MacVPN Share.app</strong> into Applications. All engines are already inside.</p></div>
+        <div class="step"><div class="step-num">2</div><h3 data-i18n="s2T">Click Start VPN</h3><p data-i18n="s2P">An encrypted tunnel starts in seconds, detects your public IP, and displays a scannable QR code.</p></div>
+        <div class="step"><div class="step-num">3</div><h3 data-i18n="s3T">Scan on your phone</h3><p data-i18n="s3P">Import the QR or link into Happ, Streisand, V2Box, Hiddify, or v2rayNG and browse through your Mac's network.</p></div>
+      </div>
+    </section>
 
     <section id="features">
-      <h2 data-i18n="fTitle">What's bundled inside</h2>
-      <p class="sec-lead" data-i18n="fLead">No Python setup, no manual Homebrew binaries — xray, sing-box, and cloudflared live right inside the app bundle.</p>
+      <h2 data-i18n="fTitle">Everything built for stable, private routing</h2>
+      <p class="sec-lead" data-i18n="fLead">Native Swift + WKWebView shell wrapping FastAPI, xray, sing-box 1.14, and cloudflared.</p>
       <div class="feat-grid">
-        <div class="feat-card"><h3 data-i18n="f1T">One-click QR sharing</h3><p data-i18n="f1P">Generates ready-to-scan QR codes and multi-route client links for Happ, v2rayNG, Nekobox, and Shadowrocket.</p></div>
-        <div class="feat-card"><h3 data-i18n="f2T">Multiple protocols</h3><p data-i18n="f2P">Switch between VLESS + XTLS-REALITY (Pinggy TCP) and VLESS/Trojan WebSocket over Cloudflare Tunnel in one click.</p></div>
-        <div class="feat-card"><h3 data-i18n="f3T">Live connection panel</h3><p data-i18n="f3P">Native WKWebView + menu bar status item with live byte counters, active peer count, self-test check, and Dark/Light theme sync.</p></div>
+        <div class="feat-card"><h3 data-i18n="f1T">VLESS + XTLS-REALITY</h3><p data-i18n="f1P">Works without Cloudflare via a Pinggy TCP SSH tunnel with TLS 1.3 masking (www.amd.com / apple.com, fp=safari).</p></div>
+        <div class="feat-card"><h3 data-i18n="f2T">WS / Trojan fallback</h3><p data-i18n="f2P">One-click fallback to VLESS WS (ALPN http/1.1) or Trojan WS over Cloudflare Tunnel with clean CF IP presets.</p></div>
+        <div class="feat-card"><h3 data-i18n="f3T">LAN isolation (Block LAN)</h3><p data-i18n="f3P">Lets remote clients exit through your public IP while blocking access to your router and local Mac ports.</p></div>
+        <div class="feat-card"><h3 data-i18n="f4T">DoH DNS &amp; uTLS</h3><p data-i18n="f4P">Choose encrypted DNS (Cloudflare, Google, Quad9) and TLS fingerprint emulation (Safari, Chrome, Firefox).</p></div>
+        <div class="feat-card"><h3 data-i18n="f5T">Self-test &amp; inspector</h3><p data-i18n="f5P">Built-in tunnel check with live ping, external IP verification, active peer counter, and byte telemetry.</p></div>
+        <div class="feat-card"><h3 data-i18n="f6T">Native macOS polish</h3><p data-i18n="f6P">Menu bar shield icon, automatic Light/Catppuccin Dark sync, caffeinate keep-awake, and multi-client profiles.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="banner">
+        <div>
+          <h3 data-i18n="bnT">Zero router config. Optional permanent domain.</h3>
+          <p data-i18n="bnP">By default a quick tunnel link generates in seconds. If you want a permanent address, paste your Named Cloudflare Tunnel token and domain in Advanced settings.</p>
+        </div>
+        <div class="chips">
+          <span class="chip-tag" data-i18n="ch1">No VPS</span>
+          <span class="chip-tag" data-i18n="ch2">No port forwarding</span>
+          <span class="chip-tag" data-i18n="ch3">No sudo</span>
+          <span class="chip-tag" data-i18n="ch4">No Homebrew needed</span>
+          <span class="chip-tag">QR SVG + PNG</span>
+          <span class="chip-tag" data-i18n="ch6">Multi-client</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 data-i18n="faqTitle">FAQ</h2>
+      <p class="sec-lead" data-i18n="faqLead">Quick answers before turning your Mac into a personal exit node.</p>
+      <div class="faq-list">
+        <details class="faq-item" name="faq" open>
+          <summary data-i18n="fq1Q">Why is the DMG 60 MB?</summary>
+          <div class="faq-body" data-i18n-html="fq1A">The app is completely self-contained: its Python/FastAPI backend plus portable <code>xray</code>, <code>sing-box</code>, and <code>cloudflared</code> binaries are bundled inside <code>MacVPN Share.app</code>.</div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary data-i18n="fq2Q">Do I need to install Python or Homebrew first?</summary>
+          <div class="faq-body" data-i18n="fq2A">No. Just drag the app into Applications and open it. Everything runs locally inside the app bundle without external dependencies.</div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary data-i18n="fq3Q">Can guests access files or devices on my home Wi-Fi?</summary>
+          <div class="faq-body" data-i18n-html="fq3A">No when <code>Block LAN</code> is enabled (default). Guests can only reach the public internet through your IP — your router admin page and local Mac ports stay blocked.</div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary data-i18n="fq4Q">Which mobile apps work with the QR code?</summary>
+          <div class="faq-body" data-i18n-html="fq4A">iOS: <code>Streisand</code>, <code>V2Box</code>, <code>Happ</code>, <code>Hiddify</code>, <code>Shadowrocket</code>. Android: <code>v2rayNG</code>, <code>Happ</code>, <code>Hiddify</code>, <code>Nekobox</code>.</div>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary data-i18n="fq5Q">Why does it require Apple Silicon right now?</summary>
+          <div class="faq-body" data-i18n="fq5A">The bundled PyInstaller backend and proxy binaries in v2.0 are compiled for arm64 (M1–M4). Intel support may come in a future CI build.</div>
+        </details>
       </div>
     </section>
 
     <section id="install">
-      <h2 data-i18n="iTitle">Install MacVPN Share</h2>
-      <p class="sec-lead" data-i18n="iLead">Apple Silicon build (arm64). Contains bundled xray, sing-box, and cloudflared binaries.</p>
-      <div class="cta-row">
-        <a class="btn btn-p" href="https://github.com/Andl4l/mac-suite/releases/download/macvpn-v2.0.0/MacVPN-Share-2.0-arm64.dmg" data-i18n="ctaArm">Download .dmg (60 MB)</a>
+      <div class="install-box">
+        <h2 style="margin:0;" data-i18n="iTitle">Ready to share your connection?</h2>
+        <p data-i18n-html="iLead">Grab the Apple Silicon DMG below. Python backend, <code>xray</code>, <code>sing-box</code>, and <code>cloudflared</code> are already packaged inside.</p>
+        <div class="cta-row">
+          <a class="btn btn-p" href="https://github.com/Andl4l/mac-suite/releases/download/macvpn-v2.0.0/MacVPN-Share-2.0-arm64.dmg" data-i18n="ctaArm">Download .dmg (60 MB)</a>
+          <a class="btn btn-s" href="https://github.com/Andl4l/mac-suite/releases/tag/macvpn-v2.0.0" target="_blank" rel="noreferrer" data-i18n="ctaRel">Release notes</a>
+        </div>
+        <div class="apps-list"><span data-i18n="clientsLbl">Mobile clients</span>: <code>Streisand</code> <code>V2Box</code> <code>Happ</code> <code>Hiddify</code> <code>v2rayNG</code></div>
+        <details class="gk">
+          <summary data-i18n="gkT">First launch note (ad-hoc signed build)</summary>
+          <pre>xattr -cr "/Applications/MacVPN Share.app"</pre>
+        </details>
       </div>
-      <details class="gk">
-        <summary data-i18n="gkT">First launch note (ad-hoc signed)</summary>
-        <pre>xattr -cr "/Applications/MacVPN Share.app"</pre>
-      </details>
     </section>
 
     <section id="more">
       <h2 data-i18n="moreTitle">More utilities by Andl4l</h2>
-      <p class="sec-lead" data-i18n="moreLead">Tiny native apps in one clean suite — zero telemetry, one Homebrew tap.</p>
+      <p class="sec-lead" data-i18n="moreLead">Tiny native apps sharing one Homebrew tap and zero telemetry.</p>
       <div class="more-grid">
         <a class="more-card" href="https://andl4l.github.io/quotabar/">
-          <div class="more-head"><svg width="26" height="26" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14161e"/><path d="M14 44A21 21 0 1 1 50 44" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="6.5" stroke-linecap="round"/><path d="M14 44A21 21 0 0 1 44.5 19" fill="none" stroke="#22c55e" stroke-width="6.5" stroke-linecap="round"/><path d="M32 37.5L43 26.5" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/></svg><strong>QuotaBar</strong></div>
+          <div class="more-head"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14161e"/><path d="M14 44A21 21 0 1 1 50 44" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="6.5" stroke-linecap="round"/><path d="M14 44A21 21 0 0 1 44.5 19" fill="none" stroke="#22c55e" stroke-width="6.5" stroke-linecap="round"/><path d="M32 37.5L43 26.5" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/></svg><strong>QuotaBar</strong></div>
           <p data-i18n="m1P">Track Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas &amp; API spend on macOS and Windows.</p>
           <em data-i18n="explore1">Open QuotaBar →</em>
         </a>
@@ -198,7 +387,7 @@
     </section>
 
     <footer>
-      <span>MacVPN Share v2.0.0 · MIT License · <a href="../">Andl4l Mac Suite</a></span>
+      <span>MacVPN Share v2.0 · MIT License · <a href="../">Andl4l Mac Suite</a></span>
       <a href="https://github.com/Andl4l/mac-suite" target="_blank" rel="noreferrer">GitHub</a>
     </footer>
   </div>
@@ -206,68 +395,128 @@
   <script>
     const T = {
       en: {
-        navSuite: "All Apps", navFeatures: "Features", navInstall: "Install",
-        eyebrow: "v2.0.0 · macOS 13+ · Apple Silicon",
-        heroTitle: "Turn your Mac into a private VPN relay in one click.",
-        heroLead: "Self-contained desktop app bundling xray, sing-box, and cloudflared. Share your Mac's IP over VLESS + XTLS-REALITY or WebSocket TLS with instant QR codes for Happ, v2rayNG, and Shadowrocket.",
-        copy: "Copy", copied: "Copied", ctaArm: "Download .dmg (60 MB)", ctaRel: "Release Notes", copyLink: "Copy Link",
-        meta: "Bundled xray · sing-box · cloudflared · Dark & Light UI",
-        sp1: "Pinggy TCP relay", sp2: "Cloudflare Tunnel fallback", sp3: "Zero extra installs", sp4: "Syncs with macOS",
-        fTitle: "What's bundled inside", fLead: "No Python setup, no manual Homebrew binaries — xray, sing-box, and cloudflared live right inside the app bundle.",
-        f1T: "One-click QR sharing", f1P: "Generates ready-to-scan QR codes and multi-route client links for Happ, v2rayNG, Nekobox, and Shadowrocket.",
-        f2T: "Multiple protocols", f2P: "Switch between VLESS + XTLS-REALITY (Pinggy TCP) and VLESS/Trojan WebSocket over Cloudflare Tunnel in one click.",
-        f3T: "Live connection panel", f3P: "Native WKWebView + menu bar status item with live byte counters, active peer count, self-test check, and Dark/Light theme sync.",
-        iTitle: "Install MacVPN Share", iLead: "Apple Silicon build (arm64). Contains bundled xray, sing-box, and cloudflared binaries.",
-        gkT: "First launch note (ad-hoc signed)",
-        moreTitle: "More utilities by Andl4l", moreLead: "Tiny native apps in one clean suite — zero telemetry, one Homebrew tap.",
+        navSuite: "All Apps", navHow: "How it works", navFeatures: "Features", navInstall: "Download",
+        pill: "v2.0 · Apple Silicon · All engines bundled",
+        heroTitle: "Your Mac as a personal VPN server in 1 click.",
+        heroLead: "Start the app on your MacBook, scan the QR code from your phone anywhere in the world — traffic routes through <strong>VLESS + XTLS-REALITY</strong> or a Cloudflare Tunnel fallback straight out of your home IP.",
+        copy: "Copy", copied: "Copied", ctaArm: "Download .dmg (60 MB)", ctaFeat: "View features", ctaRel: "Release notes",
+        meta: "macOS 13+ · Apple Silicon (M1–M4) · No Homebrew or Python required",
+        st1L: "Masking", st2L: "Protocol", st3L: "Network",
+        copyUri: "Copy URI", themeDark: "Dark", themeLight: "Light",
+        howTitle: "How it works", howLead: "No router port-forwarding and no rented VPS — the tunnel punches through NAT automatically.",
+        fl1T: "Phone / Remote", fl2T: "REALITY / CF Edge", fl2S: "SNI amd.com or WS TLS", fl3T: "Your Mac", fl3S: "xray / sing-box · home IP",
+        s1T: "Drag the .app", s1P: "Open the DMG and drag <strong>MacVPN Share.app</strong> into Applications. All engines are already inside.",
+        s2T: "Click Start VPN", s2P: "An encrypted tunnel starts in seconds, detects your public IP, and displays a scannable QR code.",
+        s3T: "Scan on your phone", s3P: "Import the QR or link into Happ, Streisand, V2Box, Hiddify, or v2rayNG and browse through your Mac's network.",
+        fTitle: "Everything built for stable, private routing", fLead: "Native Swift + WKWebView shell wrapping FastAPI, xray, sing-box 1.14, and cloudflared.",
+        f1T: "VLESS + XTLS-REALITY", f1P: "Works without Cloudflare via a Pinggy TCP SSH tunnel with TLS 1.3 masking (www.amd.com / apple.com, fp=safari).",
+        f2T: "WS / Trojan fallback", f2P: "One-click fallback to VLESS WS (ALPN http/1.1) or Trojan WS over Cloudflare Tunnel with clean CF IP presets.",
+        f3T: "LAN isolation (Block LAN)", f3P: "Lets remote clients exit through your public IP while blocking access to your router and local Mac ports.",
+        f4T: "DoH DNS & uTLS", f4P: "Choose encrypted DNS (Cloudflare, Google, Quad9) and TLS fingerprint emulation (Safari, Chrome, Firefox).",
+        f5T: "Self-test & inspector", f5P: "Built-in tunnel check with live ping, external IP verification, active peer counter, and byte telemetry.",
+        f6T: "Native macOS polish", f6P: "Menu bar shield icon, automatic Light/Catppuccin Dark sync, caffeinate keep-awake, and multi-client profiles.",
+        bnT: "Zero router config. Optional permanent domain.", bnP: "By default a quick tunnel link generates in seconds. If you want a permanent address, paste your Named Cloudflare Tunnel token and domain in Advanced settings.",
+        ch1: "No VPS", ch2: "No port forwarding", ch3: "No sudo", ch4: "No Homebrew needed", ch6: "Multi-client",
+        faqTitle: "FAQ", faqLead: "Quick answers before turning your Mac into a personal exit node.",
+        fq1Q: "Why is the DMG 60 MB?", fq1A: "The app is completely self-contained: its Python/FastAPI backend plus portable <code>xray</code>, <code>sing-box</code>, and <code>cloudflared</code> binaries are bundled inside <code>MacVPN Share.app</code>.",
+        fq2Q: "Do I need to install Python or Homebrew first?", fq2A: "No. Just drag the app into Applications and open it. Everything runs locally inside the app bundle without external dependencies.",
+        fq3Q: "Can guests access files or devices on my home Wi-Fi?", fq3A: "No when <code>Block LAN</code> is enabled (default). Guests can only reach the public internet through your IP — your router admin page and local Mac ports stay blocked.",
+        fq4Q: "Which mobile apps work with the QR code?", fq4A: "iOS: <code>Streisand</code>, <code>V2Box</code>, <code>Happ</code>, <code>Hiddify</code>, <code>Shadowrocket</code>. Android: <code>v2rayNG</code>, <code>Happ</code>, <code>Hiddify</code>, <code>Nekobox</code>.",
+        fq5Q: "Why does it require Apple Silicon right now?", fq5A: "The bundled PyInstaller backend and proxy binaries in v2.0 are compiled for arm64 (M1–M4). Intel support may come in a future CI build.",
+        iTitle: "Ready to share your connection?", iLead: "Grab the Apple Silicon DMG below. Python backend, <code>xray</code>, <code>sing-box</code>, and <code>cloudflared</code> are already packaged inside.",
+        clientsLbl: "Mobile clients", gkT: "First launch note (ad-hoc signed build)",
+        moreTitle: "More utilities by Andl4l", moreLead: "Tiny native apps sharing one Homebrew tap and zero telemetry.",
         m1P: "Track Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas & API spend on macOS and Windows.",
         m2P: "Floating drag-and-drop shelf anchored to your screen edge. Park files, folders, and snippets while switching spaces.",
         explore1: "Open QuotaBar →", explore2: "Open DropShelf →"
       },
       ru: {
-        navSuite: "Все утилиты", navFeatures: "Фичи", navInstall: "Скачать",
-        eyebrow: "v2.0.0 · macOS 13+ · Apple Silicon",
-        heroTitle: "Преврати свой Mac в приватный VPN-релей за один клик.",
-        heroLead: "Автономное приложение со встроенными xray, sing-box и cloudflared. Раздаёт твой IP по VLESS + XTLS-REALITY или WebSocket TLS с готовым QR-кодом для Happ, v2rayNG и Shadowrocket.",
-        copy: "Копировать", copied: "Скопировано", ctaArm: "Скачать .dmg (60 MB)", ctaRel: "Описание релиза", copyLink: "Копировать ссылку",
-        meta: "Внутри xray · sing-box · cloudflared · Тёмная и светлая тема",
-        sp1: "Релей Pinggy TCP", sp2: "Резервный Cloudflare Tunnel", sp3: "Ничего доустанавливать не надо", sp4: "Подстраивается под macOS",
-        fTitle: "Что внутри", fLead: "Без настройки Python и ручных установок — все бинарники уже упакованы в образ.",
-        f1T: "QR-код в один клик", f1P: "Генерирует готовые QR-коды и мульти-маршрутные ссылки для Happ, v2rayNG, Nekobox и Shadowrocket.",
-        f2T: "Несколько протоколов", f2P: "Переключение между VLESS + XTLS-REALITY (Pinggy TCP) и VLESS/Trojan WebSocket через Cloudflare Tunnel.",
-        f3T: "Живая панель управления", f3P: "Нативный WKWebView и иконка в меню-баре со счётчиком трафика, самотестом связи и авто-темой.",
-        iTitle: "Установить MacVPN Share", iLead: "Сборка под Apple Silicon (arm64). Внутри уже лежат xray, sing-box и cloudflared.",
-        gkT: "Первый запуск (ad-hoc подпись)",
+        navSuite: "Все утилиты", navHow: "Как работает", navFeatures: "Фичи", navInstall: "Скачать",
+        pill: "v2.0 · Apple Silicon · Всё уже внутри",
+        heroTitle: "Твой Mac — личный VPN-сервер за 1 клик.",
+        heroLead: "Включаешь приложение на MacBook, сканируешь QR-код с телефона из любой точки мира — трафик идёт через <strong>VLESS + XTLS-REALITY</strong> или резервный Cloudflare-туннель прямо через твой домашний IP.",
+        copy: "Копировать", copied: "Скопировано", ctaArm: "Скачать .dmg (60 МБ)", ctaFeat: "Смотреть возможности", ctaRel: "Описание релиза",
+        meta: "macOS 13+ · Apple Silicon (M1–M4) · Без Homebrew и Python",
+        st1L: "Маскировка", st2L: "Протокол", st3L: "Сеть",
+        copyUri: "Копировать URI", themeDark: "Тёмная", themeLight: "Светлая",
+        howTitle: "Как это работает", howLead: "Никакого проброса портов на роутере и аренды VPS — туннель сам пробивает NAT.",
+        fl1T: "Телефон / клиент", fl2T: "REALITY / CF Edge", fl2S: "SNI amd.com или WS TLS", fl3T: "Твой Mac", fl3S: "xray / sing-box · твой IP",
+        s1T: "Установи .dmg", s1P: "Открой образ и перетащи <strong>MacVPN Share.app</strong> в Программы. Все движки уже внутри.",
+        s2T: "Нажми Start VPN", s2P: "За пару секунд поднимется зашифрованный туннель, определится внешний IP и появится QR-код.",
+        s3T: "Сканируй с телефона", s3P: "Импортируй QR или ссылку в Happ, Streisand, V2Box, Hiddify или v2rayNG — и ты в своей домашней сети.",
+        fTitle: "Всё для быстрой и стабильной связи", fLead: "Нативная оболочка Swift + WKWebView поверх FastAPI, xray, sing-box 1.14 и cloudflared.",
+        f1T: "VLESS + XTLS-REALITY", f1P: "Работает без Cloudflare через TCP-туннель Pinggy (SSH) с маскировкой TLS 1.3 под www.amd.com / apple.com.",
+        f2T: "Резерв WS / Trojan", f2P: "В один клик переключается на VLESS WS (ALPN http/1.1) или Trojan WS через Cloudflare с чистыми IP.",
+        f3T: "Изоляция домашней сети", f3P: "Опция Block LAN выпускает гостей в интернет, но закрывает доступ к роутеру и локальным портам Mac.",
+        f4T: "DoH DNS и uTLS", f4P: "Шифрованный DNS (Cloudflare, Google, Quad9) и подмена TLS-отпечатка (Safari, Chrome, Firefox).",
+        f5T: "Self-Test и инспектор", f5P: "Встроенная проверка туннеля с пингом и IP, счётчик активных подключений и трафика.",
+        f6T: "Нативный macOS-опыт", f6P: "Иконка-щиток в меню-баре, автотема Light / Catppuccin Dark, режим без сна (caffeinate) и мультиклиенты.",
+        bnT: "Ноль настройки роутера. Плюс свой домен, если нужно.", bnP: "По умолчанию ссылка генерируется за пару секунд. Для постоянной ссылки просто вставь токен и домен Named Cloudflare Tunnel в продвинутых настройках.",
+        ch1: "Без VPS", ch2: "Без проброса портов", ch3: "Без sudo", ch4: "Без Homebrew", ch6: "Мультиклиенты",
+        faqTitle: "Частые вопросы", faqLead: "Коротко о весе, безопасности и совместимости.",
+        fq1Q: "Почему образ весит 60 МБ?", fq1A: "Приложение полностью автономно: внутри <code>MacVPN Share.app</code> уже упакованы Python/FastAPI-бэкенд и бинарники <code>xray</code>, <code>sing-box</code> и <code>cloudflared</code>.",
+        fq2Q: "Нужно ли ставить Python или Homebrew?", fq2A: "Нет. Просто перетащи приложение в Программы и запускай — всё работает прямо из пакета.",
+        fq3Q: "Смогут ли гости залезть в мою домашнюю сеть?", fq3A: "Нет при включённом <code>Block LAN</code> (по умолчанию). Гости выходят только в интернет через твой IP, а роутер и локальные порты Mac закрыты.",
+        fq4Q: "Какие приложения на телефоне подходят?", fq4A: "iOS: <code>Streisand</code>, <code>V2Box</code>, <code>Happ</code>, <code>Hiddify</code>, <code>Shadowrocket</code>. Android: <code>v2rayNG</code>, <code>Happ</code>, <code>Hiddify</code>, <code>Nekobox</code>.",
+        fq5Q: "Почему пока только Apple Silicon?", fq5A: "Бэкенд PyInstaller и прокси-движки в v2.0 собраны под arm64 (M1–M4). Intel-сборка возможна позже через CI.",
+        iTitle: "Готов раздать свой интернет?", iLead: "Скачай образ для Apple Silicon. Python-бэкенд, <code>xray</code>, <code>sing-box</code> и <code>cloudflared</code> уже внутри.",
+        clientsLbl: "Клиенты на телефон", gkT: "Первый запуск (ad-hoc подпись)",
         moreTitle: "Ещё утилиты от Andl4l", moreLead: "Крошечные нативные тулзы — без телеметрии, один Homebrew tap.",
         m1P: "Квоты и траты API для Antigravity, OpenRouter, OpenAI, Anthropic и DeepSeek на macOS и Windows.",
         m2P: "Плавающая полка у края экрана: паркуй файлы, папки и текст при переключении рабочих столов.",
         explore1: "Открыть QuotaBar →", explore2: "Открыть DropShelf →"
       }
     };
+    const mkWin = document.getElementById("mkWin");
+    const themeBtn = document.getElementById("themeBtn");
     const protos = {
-      reality: { label: "Pinggy TCP · www.amd.com · fp=safari", uri: "vless://uuid@tcp.free.pinggy.io:443?security=reality&sni=www.amd.com&fp=safari" },
-      ws: { label: "Cloudflare Tunnel · Clean IP · http/1.1", uri: "vless://uuid@172.64.155.209:443?type=ws&security=tls&alpn=http/1.1" }
+      reality: {
+        status: "● ONLINE · REALITY",
+        uri: "vless://9b9e2706@your-tunnel.run.pinggy-free.link:34727?security=reality&sni=www.amd.com&fp=safari#MacVPN",
+        v1: "REALITY", v2: "Vision"
+      },
+      ws: {
+        status: "● ONLINE · CF WS",
+        uri: "vless://9b9e2706@172.64.155.209:443?type=ws&security=tls&alpn=http/1.1#MacVPN-CF",
+        v1: "CF TLS", v2: "WebSocket"
+      }
     };
     document.querySelectorAll("#protoSeg button").forEach(btn => btn.addEventListener("click", () => {
       document.querySelectorAll("#protoSeg button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       const p = protos[btn.dataset.p];
-      document.getElementById("qrLabel").textContent = p.label;
-      document.getElementById("qrUri").textContent = p.uri;
+      document.getElementById("mkStatus").textContent = p.status;
+      document.getElementById("mkUri").textContent = p.uri;
+      document.getElementById("st1V").textContent = p.v1;
+      document.getElementById("st2V").textContent = p.v2;
     }));
     const sel = document.getElementById("langSel");
     let lang = "en";
-    function apply(l) {
-      lang = T[l] ? l : "en"; document.documentElement.lang = lang; sel.value = lang;
-      document.querySelectorAll("[data-i18n]").forEach(el => { if (T[lang][el.dataset.i18n]) el.textContent = T[lang][el.dataset.i18n]; });
+    function updateThemeLabel() {
+      themeBtn.textContent = mkWin.dataset.preview === "dark" ? T[lang].themeLight : T[lang].themeDark;
     }
+    function apply(l) {
+      lang = T[l] ? l : "en";
+      document.documentElement.lang = lang;
+      sel.value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (T[lang][el.dataset.i18n]) el.textContent = T[lang][el.dataset.i18n]; });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => { if (T[lang][el.dataset.i18nHtml]) el.innerHTML = T[lang][el.dataset.i18nHtml]; });
+      updateThemeLabel();
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      mkWin.dataset.preview = "dark";
+    }
+    themeBtn.addEventListener("click", () => {
+      mkWin.dataset.preview = mkWin.dataset.preview === "dark" ? "light" : "dark";
+      updateThemeLabel();
+    });
     document.getElementById("copyBtn").addEventListener("click", async (e) => {
-      await navigator.clipboard.writeText(document.getElementById("brewCmd").textContent);
+      try { await navigator.clipboard.writeText(document.getElementById("brewCmd").textContent); } catch {}
       e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1200);
     });
     document.getElementById("copyUriBtn").addEventListener("click", async (e) => {
-      await navigator.clipboard.writeText(document.getElementById("qrUri").textContent);
-      e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copyLink, 1200);
+      try { await navigator.clipboard.writeText(document.getElementById("mkUri").textContent); } catch {}
+      e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copyUri, 1200);
     });
     const saved = localStorage.getItem("suite_lang");
     apply(saved || ((navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en"));
