@@ -16,7 +16,7 @@
       --text: #111318; --muted: #5a6070; --subtle: #7c8291;
       --accent: #7c3aed; --accent-soft: rgba(124, 58, 237, 0.12);
       --ok: #15803d; --btn-bg: #111318; --btn-fg: #ffffff;
-      --shadow: 0 18px 46px rgba(17, 19, 24, 0.08);
+      --shadow: 0 20px 50px rgba(17, 19, 24, 0.10);
       --mono: ui-monospace, "SF Mono", Menlo, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
     }
@@ -27,14 +27,14 @@
         --text: #f3f4f6; --muted: #9aa1b2; --subtle: #6e7587;
         --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, 0.14);
         --ok: #22c55e; --btn-bg: #f3f4f6; --btn-fg: #0b0c10;
-        --shadow: 0 22px 58px rgba(0, 0, 0, 0.55);
+        --shadow: 0 24px 62px rgba(0, 0, 0, 0.56);
       }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; overflow-x: clip; }
     body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
 
     nav { display: flex; align-items: center; justify-content: space-between; height: 68px; border-bottom: 1px solid var(--border); gap: 12px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15.5px; flex-shrink: 0; }
@@ -44,11 +44,11 @@
     .nav-r a:hover { color: var(--text); }
     .lang-sel { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
 
-    .hero { padding: 56px 0 48px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 42px; align-items: start; }
-    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; padding: 32px 0; } }
+    .hero { padding: 52px 0 46px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 38px; align-items: center; }
+    @media (max-width: 880px) { .hero { grid-template-columns: minmax(0, 1fr); padding: 30px 0 36px; gap: 28px; } }
     .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; font-weight: 600; }
-    h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.09; letter-spacing: -0.035em; }
-    .lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); }
+    h1 { margin: 0 0 16px; font-size: clamp(30px, 4.3vw, 44px); line-height: 1.08; letter-spacing: -0.035em; }
+    .lead { margin: 0 0 24px; font-size: 15.5px; color: var(--muted); }
     .install-row { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 5px 5px 5px 14px; margin-bottom: 14px; max-width: 440px; }
     .install-row code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
     .copy-btn { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; flex-shrink: 0; }
@@ -59,33 +59,269 @@
     .btn-s:hover { border-color: var(--accent); }
     .meta { margin-top: 12px; font-size: 12px; color: var(--subtle); }
 
-    /* Authentic SnapOCR Menu Bar + Panel Mockup */
-    .ocr-stage {
-      --p-bar: #f4f5f7; --p-win: #ffffff; --p-row: #f3f4f6;
-      --p-border: rgba(0, 0, 0, 0.11); --p-text: #111318; --p-muted: #656b7a;
-      display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+    /* macOS 26/27 Liquid Glass Desktop Stage — SnapOCR */
+    .stage-col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .mac-stage {
+      --st-wall:
+        radial-gradient(420px 260px at 14% 18%, rgba(167, 139, 250, 0.42), transparent 68%),
+        radial-gradient(380px 280px at 88% 78%, rgba(96, 165, 250, 0.30), transparent 66%),
+        radial-gradient(320px 240px at 78% 12%, rgba(244, 114, 182, 0.22), transparent 70%),
+        linear-gradient(145deg, #f5f3ff 0%, #eef2ff 52%, #f8fafc 100%);
+      --st-bar: rgba(255, 255, 255, 0.62);
+      --st-win: rgba(255, 255, 255, 0.88);
+      --st-pop: rgba(255, 255, 255, 0.84);
+      --st-row: rgba(243, 244, 246, 0.88);
+      --st-border: rgba(17, 19, 24, 0.11);
+      --st-hair: rgba(255, 255, 255, 0.72);
+      --st-text: #111318;
+      --st-muted: #5a6070;
+      --st-accent: #7c3aed;
+      --st-accent-soft: rgba(124, 58, 237, 0.13);
+      --st-ok: #15803d;
+      --st-ok-bg: rgba(22, 163, 74, 0.14);
+      position: relative;
+      width: 100%;
+      height: 332px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--st-wall);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      color: var(--st-text);
+      user-select: none;
     }
-    .ocr-stage[data-preview="dark"] {
-      --p-bar: #16171d; --p-win: #1c1d24; --p-row: #252732;
-      --p-border: rgba(255, 255, 255, 0.13); --p-text: #f3f4f6; --p-muted: #989fb0;
+    .mac-stage[data-preview="dark"] {
+      --st-wall:
+        radial-gradient(400px 260px at 14% 18%, rgba(124, 58, 237, 0.34), transparent 68%),
+        radial-gradient(380px 260px at 86% 80%, rgba(56, 189, 248, 0.18), transparent 66%),
+        radial-gradient(320px 220px at 78% 12%, rgba(192, 132, 252, 0.16), transparent 70%),
+        linear-gradient(145deg, #13111f 0%, #101320 55%, #0c0d14 100%);
+      --st-bar: rgba(20, 21, 32, 0.62);
+      --st-win: rgba(24, 26, 38, 0.90);
+      --st-pop: rgba(26, 28, 40, 0.84);
+      --st-row: rgba(40, 43, 60, 0.78);
+      --st-border: rgba(255, 255, 255, 0.12);
+      --st-hair: rgba(255, 255, 255, 0.10);
+      --st-text: #f3f4f6;
+      --st-muted: #9aa1b2;
+      --st-accent: #a78bfa;
+      --st-accent-soft: rgba(167, 139, 250, 0.17);
+      --st-ok: #4ade80;
+      --st-ok-bg: rgba(74, 222, 128, 0.16);
     }
-    .mac-bar { width: 100%; height: 26px; padding: 0 11px; border-radius: 8px; background: var(--p-bar); border: 1px solid var(--p-border); display: flex; align-items: center; justify-content: flex-end; gap: 11px; font-size: 11px; color: var(--p-muted); font-variant-numeric: tabular-nums; }
-    .ocr-win { width: 300px; max-width: 100%; background: var(--p-win); color: var(--p-text); border: 1px solid var(--p-border); border-radius: 13px; padding: 13px; box-shadow: var(--shadow); display: grid; gap: 10px; }
-    .ocr-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
-    .kbd { font-family: var(--mono); font-size: 10.5px; padding: 2px 6px; border-radius: 5px; background: var(--p-row); border: 1px solid var(--p-border); color: var(--p-muted); }
-    .ocr-btn-main { width: 100%; padding: 8px 10px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-    .ocr-lang-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--p-muted); }
-    .ocr-seg { display: inline-flex; border: 1px solid var(--p-border); border-radius: 6px; overflow: hidden; background: var(--p-row); }
-    .ocr-seg button { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border: 0; background: transparent; color: var(--p-muted); cursor: pointer; }
-    .ocr-seg button.active { background: var(--p-win); color: var(--p-text); }
-    .ocr-sample { border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 9px; padding: 11px 12px; font-family: var(--sans); font-size: 11.5px; line-height: 1.48; white-space: pre-wrap; color: var(--p-text); position: relative; }
-    .ocr-sample::before { content: "⌘⇧2 selection"; display: block; font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
-    .ocr-hist { display: grid; gap: 6px; }
-    .ocr-hitem { padding: 7px 9px; border-radius: 8px; background: var(--p-row); border: 1px solid var(--p-border); font-size: 11px; color: var(--p-text); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
-    .ocr-hitem span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ocr-hcopy { border: 0; background: transparent; color: var(--accent); font-size: 10.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+
+    /* Translucent Menu Bar */
+    .mb {
+      position: absolute; top: 0; left: 0; right: 0; height: 26px; z-index: 6;
+      padding: 0 11px;
+      background: var(--st-bar);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--st-border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: var(--st-text); font-variant-numeric: tabular-nums;
+    }
+    .mb-l, .mb-r { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .mb-l strong { font-weight: 700; font-size: 11px; }
+    .mb-ocr {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+      padding: 2px 6px; border-radius: 5px;
+      color: var(--st-text); background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .mac-stage[data-phase="hotkey"] .mb-ocr,
+    .mac-stage[data-phase="drag"] .mb-ocr,
+    .mac-stage[data-phase="scan"] .mb-ocr,
+    .mac-stage[data-phase="result"] .mb-ocr {
+      background: var(--st-accent-soft);
+      color: var(--st-accent);
+    }
+    .mb-time { color: var(--st-muted); font-size: 10.5px; }
+
+    /* Desktop Preview Window */
+    .desk-win {
+      position: absolute; left: 16px; top: 44px;
+      width: min(312px, calc(100% - 32px));
+      border-radius: 12px;
+      background: var(--st-win);
+      border: 1px solid var(--st-border);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--st-hair);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .dw-bar {
+      height: 26px; padding: 0 10px;
+      background: var(--st-row);
+      border-bottom: 1px solid var(--st-border);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .tl { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .tl.r { background: #ff5f57; } .tl.y { background: #febc2e; } .tl.g { background: #28c840; }
+    .dw-title { margin-left: 6px; font-size: 10.5px; font-weight: 600; color: var(--st-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dw-body { padding: 14px 14px 16px; display: grid; gap: 10px; position: relative; }
+    .dw-kicker { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--st-muted); }
+    .dw-text-zone {
+      position: relative;
+      padding: 12px 12px;
+      border-radius: 9px;
+      background: var(--st-row);
+      border: 1px solid var(--st-border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--st-text);
+      white-space: pre-line;
+      min-height: 76px;
+      overflow: hidden;
+    }
+    .dw-meta-lines { display: grid; gap: 6px; margin-top: 2px; }
+    .dw-skel { height: 7px; border-radius: 99px; background: var(--st-border); opacity: 0.7; }
+    .dw-skel.w1 { width: 78%; }
+    .dw-skel.w2 { width: 52%; }
+
+    /* Marquee Selection + OCR Scan Beam */
+    .marquee {
+      position: absolute; inset: 3px;
+      border: 1.5px solid var(--st-accent);
+      border-radius: 7px;
+      background: var(--st-accent-soft);
+      opacity: 0;
+      transform-origin: top left;
+      transform: scale(0.08, 0.08);
+      clip-path: inset(0 100% 100% 0 round 7px);
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, clip-path 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mac-stage[data-phase="drag"] .marquee,
+    .mac-stage[data-phase="scan"] .marquee,
+    .mac-stage[data-phase="result"] .marquee {
+      opacity: 1;
+      transform: scale(1, 1);
+      clip-path: inset(0 0 0 0 round 7px);
+    }
+    .mac-stage[data-phase="result"] .marquee { opacity: 0.45; }
+    .scan-beam {
+      position: absolute; left: 0; right: 0; top: 0; height: 22px;
+      background: linear-gradient(180deg, transparent, rgba(167, 139, 250, 0.58), transparent);
+      transform: translateY(-24px);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mac-stage[data-phase="scan"] .scan-beam {
+      opacity: 1;
+      animation: beamSweep 0.78s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes beamSweep {
+      0% { transform: translateY(-24px); }
+      100% { transform: translateY(96px); }
+    }
+
+    /* Hotkey Toast Badge */
+    .hk-pill {
+      position: absolute; top: 38px; left: 50%; transform: translateX(-50%) scale(0.9);
+      z-index: 7;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--st-pop);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--st-border);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--st-accent);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .mac-stage[data-phase="hotkey"] .hk-pill {
+      opacity: 1; transform: translateX(-50%) scale(1);
+    }
+
+    /* Crosshair Cursor */
+    .crosshair {
+      position: absolute; left: 32px; top: 108px; width: 22px; height: 22px;
+      z-index: 8; pointer-events: none; opacity: 0;
+      transform: translate(0, 0);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .mac-stage[data-phase="hotkey"] .crosshair { opacity: 1; transform: translate(0, 0); }
+    .mac-stage[data-phase="drag"] .crosshair { opacity: 1; transform: translate(262px, 68px); }
+    .mac-stage[data-phase="scan"] .crosshair,
+    .mac-stage[data-phase="result"] .crosshair { opacity: 0; transform: translate(262px, 68px); }
+
+    /* Compact Frosted SnapOCR Popover (strictly bounded inside stage) */
+    .ocr-pop {
+      position: absolute; top: 34px; right: 10px;
+      width: 224px; max-width: calc(100% - 20px);
+      z-index: 5;
+      border-radius: 13px;
+      background: var(--st-pop);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--st-border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--st-hair);
+      padding: 11px;
+      display: grid; gap: 8px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mac-stage[data-phase="result"] .ocr-pop {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+    .pop-head strong { font-size: 12px; font-weight: 700; }
+    .copied-pill {
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+      padding: 2px 6px; border-radius: 999px;
+      background: var(--st-ok-bg); color: var(--st-ok);
+      white-space: nowrap;
+    }
+    .ocr-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--st-border); border-radius: 7px; overflow: hidden; background: var(--st-row); }
+    .ocr-seg button { font-size: 9.5px; font-weight: 700; padding: 4px 2px; border: 0; background: transparent; color: var(--st-muted); cursor: pointer; min-width: 0; white-space: nowrap; }
+    .ocr-seg button.active { background: var(--st-win); color: var(--st-text); }
+    .ocr-hist { display: grid; gap: 5px; min-width: 0; }
+    .ocr-hitem {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 8px;
+      background: var(--st-row); border: 1px solid var(--st-border);
+      font-size: 10.5px; color: var(--st-text); min-width: 0;
+    }
+    .ocr-hitem:first-child { border-color: color-mix(in srgb, var(--st-accent) 45%, transparent); }
+    .ocr-hitem span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .ocr-hcopy { border: 0; background: transparent; color: var(--st-accent); font-size: 9.5px; font-weight: 700; cursor: pointer; padding: 0; flex-shrink: 0; }
+    .pop-foot { font-family: var(--mono); font-size: 9px; color: var(--st-muted); display: flex; justify-content: space-between; gap: 6px; }
+
+    /* Subtle macOS Dock hint at bottom */
+    .mini-dock {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      height: 16px; width: 120px; border-radius: 999px;
+      background: var(--st-bar); border: 1px solid var(--st-border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      opacity: 0.72; z-index: 2;
+    }
+
     .demo-controls { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; justify-content: flex-end; }
-    .chip { font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
+    .chip { font-size: 11.5px; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
+    .chip:hover { border-color: var(--accent); }
+    .chip.primary { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    @media (max-width: 520px) {
+      .mac-stage { height: 346px; }
+      .desk-win { left: 10px; top: 38px; width: calc(100% - 20px); }
+      .crosshair { display: none; }
+      .ocr-pop { top: auto; bottom: 30px; right: 10px; left: 10px; width: auto; max-width: none; }
+      .demo-controls { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee, .scan-beam, .hk-pill, .crosshair, .ocr-pop { transition: none !important; animation: none !important; }
+      .crosshair, .hk-pill { display: none; }
+      .ocr-pop { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+      .marquee { opacity: 0.45 !important; transform: scale(1, 1) !important; clip-path: inset(0 0 0 0 round 7px) !important; }
+    }
 
     .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .spec { padding: 18px 12px; border-right: 1px solid var(--border); }
@@ -101,7 +337,7 @@
     .tabs-bar::-webkit-scrollbar { display: none; }
     .tab-btn { font-family: var(--sans); font-size: 13.5px; font-weight: 500; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
     .tab-btn[aria-selected="true"] { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
-    .tab-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .tab-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
     .tab-panel[hidden] { display: none; }
     .tab-panel h3 { margin: 0 0 8px; font-size: 17px; }
     .tab-panel p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -149,17 +385,14 @@
 
     footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
     footer a { color: var(--muted); text-decoration: none; }
-    @media (max-width: 760px) { .tab-panel { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .tab-panel { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 640px) {
       .wrap { padding: 0 16px; }
       .nav-r a.hide-sm { display: none; }
-      .ocr-stage { align-items: stretch; }
-      .ocr-win { width: 100%; }
-      .demo-controls { justify-content: flex-start; }
-      .specs { grid-template-columns: repeat(2, 1fr); }
+      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .spec:nth-child(even) { border-right: 0; }
       .spec:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-      .dl-grid, .more-grid { grid-template-columns: 1fr; }
+      .dl-grid, .more-grid { grid-template-columns: minmax(0, 1fr); }
       .cta-row { flex-direction: column; }
       .cta-row .btn { width: 100%; min-height: 44px; }
     }
@@ -195,24 +428,61 @@
         <div class="meta" data-i18n="meta">MIT License · 100% offline Vision framework · 1.3 MB .dmg</div>
       </div>
 
-      <div class="ocr-stage" id="ocrStage" data-preview="dark">
-        <div class="mac-bar"><span>53°C</span><span>[OCR]</span><span>17:20</span></div>
-        <div class="ocr-win">
-          <div class="ocr-head"><strong>SnapOCR</strong><span class="kbd">⌘⇧2</span></div>
-          <button class="ocr-btn-main" id="scanBtn" type="button" data-i18n="scanBtn">Capture Screen Region</button>
-          <div class="ocr-lang-row">
-            <span data-i18n="ocrLangLbl">Language</span>
+      <div class="stage-col">
+        <div class="mac-stage" id="ocrStage" data-preview="dark" data-phase="result" aria-label="SnapOCR macOS desktop preview">
+          <div class="mb">
+            <div class="mb-l">
+              <svg width="10" height="12" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.6 9.1c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7C3.4 4.4 2.1 5.2 1.4 6.5c-1.5 2.5-.4 6.3 1 8.4.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4 0 0-2.4-.9-2.4-3.5zM9.6 3c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.7-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
+              <strong>Preview</strong>
+            </div>
+            <div class="mb-r">
+              <span class="mb-ocr">[OCR]</span>
+              <span class="mb-time">17:20</span>
+            </div>
+          </div>
+
+          <div class="hk-pill">⌘⇧2 · Capture</div>
+
+          <div class="desk-win">
+            <div class="dw-bar">
+              <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+              <span class="dw-title" id="dwTitle">release-notes.pdf — Page 4</span>
+            </div>
+            <div class="dw-body">
+              <div class="dw-kicker">Non-selectable slide / PDF</div>
+              <div class="dw-text-zone" id="sampleBox">Quarterly Architecture Review
+Итоги спринта: релиз v1.1 готов<div class="marquee" aria-hidden="true"><div class="scan-beam"></div></div></div>
+              <div class="dw-meta-lines" aria-hidden="true">
+                <div class="dw-skel w1"></div>
+                <div class="dw-skel w2"></div>
+              </div>
+            </div>
+          </div>
+
+          <svg class="crosshair" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+            <path d="M12 2v20M2 12h20" stroke="#7c3aed" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+
+          <div class="ocr-pop" id="ocrPop">
+            <div class="pop-head">
+              <strong>SnapOCR</strong>
+              <span class="copied-pill" id="copiedPill" data-i18n="copiedBadge">Copied ✓</span>
+            </div>
             <div class="ocr-seg" id="ocrLangSeg">
-              <button type="button" data-l="ruen" class="active">RU + EN</button>
+              <button type="button" data-l="ruen" class="active">RU+EN</button>
               <button type="button" data-l="en">EN</button>
               <button type="button" data-l="auto">Auto</button>
             </div>
+            <div class="ocr-hist" id="histList"></div>
+            <div class="pop-foot"><span>Apple Vision</span><span>⌘⇧2</span></div>
           </div>
-          <div class="ocr-sample" id="sampleBox">Quarterly Architecture Review
-Итоги спринта: релиз v1.1 готов</div>
-          <div class="ocr-hist" id="histList"></div>
+
+          <div class="mini-dock" aria-hidden="true"></div>
         </div>
+
         <div class="demo-controls">
+          <button class="chip primary" id="replayBtn" type="button" data-i18n="replay">Replay</button>
           <button class="chip" id="nextBtn" type="button" data-i18n="nextSample">Next Sample</button>
           <button class="chip" id="themeBtn" type="button" data-i18n="themeLight">Light</button>
         </div>
@@ -348,9 +618,9 @@
         eyebrow: "v1.0.0 · macOS 13+ · Apple Silicon & Intel",
         heroTitle: "Copy text from any screen region in 0.2s.",
         heroLead: "Press Cmd+Shift+2, drag over a video frame, slide, error dialog, or locked PDF — Apple Vision OCR copies Russian and English text straight to your clipboard offline.",
-        copy: "Copy", copied: "Copied", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
+        copy: "Copy", copied: "Copied", copiedBadge: "Copied ✓", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
         meta: "MIT License · 100% offline Vision framework · 1.3 MB .dmg",
-        scanBtn: "Capture Screen Region", ocrLangLbl: "Language", nextSample: "Next Sample",
+        replay: "Replay", pause: "Pause", nextSample: "Next Sample",
         themeLight: "Light", themeDark: "Dark",
         sp1: "Accurate offline engine", sp2: "Switchable presets", sp3: "One-click re-copy", sp4: "Everything stays local",
         fTitle: "Inside SnapOCR", fLead: "No API keys, no internet needed, and no Accessibility permission required for the hotkey.",
@@ -382,9 +652,9 @@
         eyebrow: "v1.0.0 · macOS 13+ · Apple Silicon и Intel",
         heroTitle: "Текст с любого куска экрана за 0.2 секунды.",
         heroLead: "Жмёшь Cmd+Shift+2, обводишь кадр из видео, слайд, ошибку или защищённый PDF — Apple Vision OCR офлайн распознаёт русский и английский и кладёт прямо в буфер.",
-        copy: "Копировать", copied: "Скопировано", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
+        copy: "Копировать", copied: "Скопировано", copiedBadge: "В буфере ✓", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
         meta: "MIT License · 100% офлайн Vision framework · 1.3 МБ .dmg",
-        scanBtn: "Выделить область экрана", ocrLangLbl: "Язык", nextSample: "Другой пример",
+        replay: "Повторить", pause: "Пауза", nextSample: "Другой пример",
         themeLight: "Светлая", themeDark: "Тёмная",
         sp1: "Точный офлайн-движок", sp2: "Переключаемые пресеты", sp3: "Повторное копирование", sp4: "Всё остаётся локально",
         fTitle: "Что внутри SnapOCR", fLead: "Без API-ключей, без интернета и без прав Accessibility для хоткея.",
@@ -412,51 +682,135 @@
         explore1: "Открыть MacVPN Share →", explore2: "Открыть QuotaBar →"
       }
     };
+
     const samples = [
-      "Quarterly Architecture Review\nИтоги спринта: релиз v1.1 готов",
-      "Invoice #2026-114\nTotal due: $149.00 USD",
-      "brew install --cask Andl4l/tap/snapocr\n# offline Apple Vision OCR"
+      { title: "release-notes.pdf — Page 4", text: "Quarterly Architecture Review\nИтоги спринта: релиз v1.1 готов" },
+      { title: "invoice-2026-114.png", text: "Invoice #2026-114\nTotal due: $149.00 USD" },
+      { title: "video-frame-12m40s.png", text: "brew install --cask Andl4l/tap/snapocr\n# offline Apple Vision OCR" }
     ];
     let sIdx = 0;
-    let history = [samples[0]];
+    let history = [samples[0].text, samples[1].text];
     const stage = document.getElementById("ocrStage");
     const themeBtn = document.getElementById("themeBtn");
+    const replayBtn = document.getElementById("replayBtn");
     const sampleBox = document.getElementById("sampleBox");
+    const dwTitle = document.getElementById("dwTitle");
     const histList = document.getElementById("histList");
     const sel = document.getElementById("langSel");
     let lang = "en";
+
+    function renderSample() {
+      const s = samples[sIdx];
+      dwTitle.textContent = s.title;
+      sampleBox.innerHTML = s.text.replace(/&/g, "&amp;").replace(/</g, "&lt;") +
+        '<div class="marquee" aria-hidden="true"><div class="scan-beam"></div></div>';
+    }
     function renderHist() {
       histList.innerHTML = history.map((txt, i) =>
-        "<div class=\"ocr-hitem\"><span>" + txt.replace(/\n/g, " · ") + "</span><button class=\"ocr-hcopy\" data-i=\"" + i + "\">" + T[lang].copy + "</button></div>"
+        '<div class="ocr-hitem"><span>' + txt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, " · ") +
+        '</span><button class="ocr-hcopy" data-i="' + i + '">' + T[lang].copy + '</button></div>'
       ).join("");
       histList.querySelectorAll(".ocr-hcopy").forEach(b => b.addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(history[+b.dataset.i]); } catch {}
-        b.textContent = T[lang].copied; setTimeout(() => b.textContent = T[lang].copy, 1000);
+        b.textContent = T[lang].copied;
+        setTimeout(() => { b.textContent = T[lang].copy; }, 1000);
       }));
     }
-    function updateThemeBtn() { themeBtn.textContent = stage.dataset.preview === "dark" ? T[lang].themeLight : T[lang].themeDark; }
-    function apply(l) {
-      lang = T[l] ? l : "en"; document.documentElement.lang = lang; sel.value = lang;
-      document.querySelectorAll("[data-i18n]").forEach(el => { if (T[lang][el.dataset.i18n]) el.textContent = T[lang][el.dataset.i18n]; });
-      document.querySelectorAll("[data-i18n-html]").forEach(el => { if (T[lang][el.dataset.i18nHtml]) el.innerHTML = T[lang][el.dataset.i18nHtml]; });
-      updateThemeBtn(); renderHist();
+
+    // 2-loop then pause choreography
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timers = [];
+    let isPlaying = false;
+    let loopsDone = 0;
+    const MAX_LOOPS = 2;
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
     }
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) stage.dataset.preview = "light";
-    themeBtn.addEventListener("click", () => { stage.dataset.preview = stage.dataset.preview === "dark" ? "light" : "dark"; updateThemeBtn(); });
+    function stopAtResult() {
+      clearTimers();
+      isPlaying = false;
+      stage.dataset.phase = "result";
+      replayBtn.textContent = T[lang].replay;
+    }
+    function pushCurrentToHist() {
+      const txt = samples[sIdx].text;
+      history = [txt, ...history.filter(x => x !== txt)].slice(0, 3);
+      renderHist();
+    }
+    function runLoop() {
+      clearTimers();
+      stage.dataset.phase = "idle";
+      timers.push(setTimeout(() => { stage.dataset.phase = "hotkey"; }, 220));
+      timers.push(setTimeout(() => { stage.dataset.phase = "drag"; }, 950));
+      timers.push(setTimeout(() => { stage.dataset.phase = "scan"; }, 1880));
+      timers.push(setTimeout(() => {
+        pushCurrentToHist();
+        stage.dataset.phase = "result";
+      }, 2720));
+      timers.push(setTimeout(() => {
+        loopsDone += 1;
+        if (loopsDone < MAX_LOOPS && isPlaying) {
+          runLoop();
+        } else {
+          stopAtResult();
+        }
+      }, 5100));
+    }
+    function startPlayback() {
+      if (reduceMotion) { stopAtResult(); return; }
+      loopsDone = 0;
+      isPlaying = true;
+      replayBtn.textContent = T[lang].pause;
+      runLoop();
+    }
+
+    function updateThemeBtn() {
+      themeBtn.textContent = stage.dataset.preview === "dark" ? T[lang].themeLight : T[lang].themeDark;
+    }
+    function apply(l) {
+      lang = T[l] ? l : "en";
+      document.documentElement.lang = lang;
+      sel.value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (T[lang][el.dataset.i18n]) el.textContent = T[lang][el.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        if (T[lang][el.dataset.i18nHtml]) el.innerHTML = T[lang][el.dataset.i18nHtml];
+      });
+      replayBtn.textContent = isPlaying ? T[lang].pause : T[lang].replay;
+      updateThemeBtn();
+      renderHist();
+    }
+
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+      stage.dataset.preview = "light";
+    }
+    themeBtn.addEventListener("click", () => {
+      stage.dataset.preview = stage.dataset.preview === "dark" ? "light" : "dark";
+      updateThemeBtn();
+    });
+    replayBtn.addEventListener("click", () => {
+      if (isPlaying) { stopAtResult(); } else { startPlayback(); }
+    });
     document.querySelectorAll("#ocrLangSeg button").forEach(btn => btn.addEventListener("click", () => {
+      stopAtResult();
       document.querySelectorAll("#ocrLangSeg button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
     }));
-    document.getElementById("scanBtn").addEventListener("click", () => {
-      const txt = samples[sIdx];
-      history = [txt, ...history.filter(x => x !== txt)].slice(0, 3);
-      renderHist();
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      stopAtResult();
+      sIdx = (sIdx + 1) % samples.length;
+      renderSample();
+      pushCurrentToHist();
     });
-    document.getElementById("nextBtn").addEventListener("click", () => { sIdx = (sIdx + 1) % samples.length; sampleBox.textContent = samples[sIdx]; });
     document.getElementById("copyBtn").addEventListener("click", async (e) => {
       try { await navigator.clipboard.writeText(document.getElementById("brewCmd").textContent); } catch {}
-      e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1200);
+      e.target.textContent = T[lang].copied;
+      setTimeout(() => { e.target.textContent = T[lang].copy; }, 1200);
     });
+
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
     tabs.forEach((tab, i) => {
@@ -469,9 +823,26 @@
         if (e.key === "ArrowLeft") { e.preventDefault(); tabs[(i - 1 + tabs.length) % tabs.length].click(); tabs[(i - 1 + tabs.length) % tabs.length].focus(); }
       });
     });
+
+    renderSample();
     const saved = localStorage.getItem("suite_lang");
     apply(saved || ((navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en"));
     sel.addEventListener("change", () => { localStorage.setItem("suite_lang", sel.value); apply(sel.value); });
+
+    // Start 2-loop animation when stage enters viewport
+    let autoStarted = false;
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        if (!autoStarted && entries.some(en => en.isIntersecting)) {
+          autoStarted = true;
+          io.disconnect();
+          startPlayback();
+        }
+      }, { threshold: 0.35 });
+      io.observe(stage);
+    } else {
+      stopAtResult();
+    }
   </script>
 </body>
 </html>

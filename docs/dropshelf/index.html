@@ -16,7 +16,7 @@
       --text: #111318; --muted: #5a6070; --subtle: #7c8291;
       --accent: #0284c7; --accent-soft: rgba(2, 132, 199, 0.12);
       --ok: #15803d; --btn-bg: #111318; --btn-fg: #ffffff;
-      --shadow: 0 18px 46px rgba(17, 19, 24, 0.08);
+      --shadow: 0 20px 50px rgba(17, 19, 24, 0.10);
       --mono: ui-monospace, "SF Mono", Menlo, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
     }
@@ -27,14 +27,14 @@
         --text: #f3f4f6; --muted: #9aa1b2; --subtle: #6e7587;
         --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14);
         --ok: #22c55e; --btn-bg: #f3f4f6; --btn-fg: #0b0c10;
-        --shadow: 0 22px 58px rgba(0, 0, 0, 0.55);
+        --shadow: 0 24px 62px rgba(0, 0, 0, 0.56);
       }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; overflow-x: clip; }
     body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
 
     nav { display: flex; align-items: center; justify-content: space-between; height: 68px; border-bottom: 1px solid var(--border); gap: 12px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15.5px; flex-shrink: 0; }
@@ -44,11 +44,11 @@
     .nav-r a:hover { color: var(--text); }
     .lang-sel { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
 
-    .hero { padding: 56px 0 48px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 42px; align-items: start; }
-    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; padding: 32px 0; } }
+    .hero { padding: 52px 0 46px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 38px; align-items: center; }
+    @media (max-width: 880px) { .hero { grid-template-columns: minmax(0, 1fr); padding: 30px 0 36px; gap: 28px; } }
     .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; font-weight: 600; }
-    h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.09; letter-spacing: -0.035em; }
-    .lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); }
+    h1 { margin: 0 0 16px; font-size: clamp(30px, 4.3vw, 44px); line-height: 1.08; letter-spacing: -0.035em; }
+    .lead { margin: 0 0 24px; font-size: 15.5px; color: var(--muted); }
     .install-row { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 5px 5px 5px 14px; margin-bottom: 14px; max-width: 440px; }
     .install-row code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
     .copy-btn { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; flex-shrink: 0; }
@@ -59,37 +59,219 @@
     .btn-s:hover { border-color: var(--accent); }
     .meta { margin-top: 12px; font-size: 12px; color: var(--subtle); }
 
-    /* Authentic DropShelf Desktop Mockup */
+    /* macOS 26/27 Liquid Glass Desktop Stage — DropShelf */
+    .stage-col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
     .demo-frame {
-      --p-bg: #eef2f7; --p-bar: #f8fafc; --p-win: #ffffff; --p-row: #f1f5f9;
-      --p-border: rgba(15, 23, 42, 0.12); --p-text: #0f172a; --p-muted: #64748b;
-      background: var(--p-bg); border: 1px solid var(--border-strong);
-      border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+      --p-wall:
+        radial-gradient(420px 260px at 14% 18%, rgba(56, 189, 248, 0.36), transparent 68%),
+        radial-gradient(380px 280px at 88% 82%, rgba(99, 102, 241, 0.24), transparent 68%),
+        linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+      --p-bar: rgba(255, 255, 255, 0.64);
+      --p-win: rgba(255, 255, 255, 0.90);
+      --p-shelf: rgba(255, 255, 255, 0.80);
+      --p-row: rgba(241, 245, 249, 0.92);
+      --p-border: rgba(15, 23, 42, 0.12);
+      --p-hair: rgba(255, 255, 255, 0.72);
+      --p-text: #0f172a; --p-muted: #64748b;
+      position: relative;
+      width: 100%;
+      height: 332px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--p-wall);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      color: var(--p-text);
+      user-select: none;
     }
     .demo-frame[data-preview="dark"] {
-      --p-bg: #11131a; --p-bar: #161822; --p-win: #1c1f2b; --p-row: #252938;
-      --p-border: rgba(255, 255, 255, 0.12); --p-text: #f1f5f9; --p-muted: #94a3b8;
+      --p-wall:
+        radial-gradient(420px 260px at 14% 18%, rgba(14, 165, 233, 0.28), transparent 68%),
+        radial-gradient(380px 260px at 88% 82%, rgba(59, 130, 246, 0.20), transparent 68%),
+        linear-gradient(145deg, #0b1322 0%, #0f172a 55%, #090d16 100%);
+      --p-bar: rgba(15, 23, 42, 0.62);
+      --p-win: rgba(20, 27, 42, 0.90);
+      --p-shelf: rgba(24, 33, 52, 0.82);
+      --p-row: rgba(34, 46, 70, 0.84);
+      --p-border: rgba(255, 255, 255, 0.12);
+      --p-hair: rgba(255, 255, 255, 0.09);
+      --p-text: #f1f5f9; --p-muted: #94a3b8;
     }
-    .mac-bar { height: 24px; padding: 0 10px; border-radius: 7px; background: var(--p-bar); border: 1px solid var(--p-border); display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 11px; color: var(--p-muted); font-variant-numeric: tabular-nums; }
-    .mb-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 4px; background: rgba(56, 189, 248, 0.18); color: var(--p-text); font-weight: 700; }
-    .demo-screen { display: flex; align-items: center; justify-content: flex-end; min-height: 222px; padding: 6px 2px; }
-    .demo-screen.left { justify-content: flex-start; }
-    .shelf-win { width: 256px; max-width: 100%; background: var(--p-win); color: var(--p-text); border: 1px solid var(--p-border); border-radius: 14px; padding: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.14); }
-    .sw-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid var(--p-border); }
-    .sw-head small { font-size: 11px; color: var(--p-muted); font-weight: 500; }
-    .sw-list { display: grid; gap: 6px; min-height: 112px; }
-    .sw-empty { border: 1.5px dashed var(--p-border); border-radius: 10px; display: grid; place-items: center; text-align: center; padding: 20px 10px; font-size: 11.5px; color: var(--p-muted); }
-    .sw-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 9px; background: var(--p-row); border: 1px solid var(--p-border); font-size: 12px; }
-    .sw-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .sw-ico { width: 22px; height: 22px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--mono); font-size: 9.5px; font-weight: 700; flex-shrink: 0; }
-    .sw-item strong { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 145px; }
-    .sw-item small { color: var(--p-muted); font-size: 10px; }
-    .sw-del { border: 0; background: transparent; color: var(--p-muted); cursor: pointer; font-size: 14px; padding: 2px 5px; }
+    .mac-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 26px; z-index: 6;
+      padding: 0 11px;
+      background: var(--p-bar);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--p-border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--p-text); font-variant-numeric: tabular-nums;
+    }
+    .mb-l, .mb-r { display: flex; align-items: center; gap: 9px; }
+    .mb-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 1px 7px; border-radius: 5px;
+      background: var(--accent-soft); color: var(--accent);
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+    }
+    .mb-time { color: var(--p-muted); font-size: 10.5px; }
+
+    /* Mini Finder Window */
+    .finder-win {
+      position: absolute; top: 44px; left: 16px;
+      width: 242px; max-width: calc(100% - 32px);
+      border-radius: 12px;
+      background: var(--p-win);
+      border: 1px solid var(--p-border);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--p-hair);
+      overflow: hidden; z-index: 1;
+      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .demo-frame.edge-left .finder-win { left: auto; right: 16px; }
+    .fw-bar {
+      height: 26px; padding: 0 10px;
+      background: var(--p-row); border-bottom: 1px solid var(--p-border);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .tl { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .tl.r { background: #ff5f57; } .tl.y { background: #febc2e; } .tl.g { background: #28c840; }
+    .fw-bar span { margin-left: 6px; font-size: 10.5px; font-weight: 600; color: var(--p-muted); }
+    .fw-list { padding: 8px; display: grid; gap: 5px; }
+    .fw-file {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 8px; border-radius: 8px;
+      font-size: 11px; font-weight: 600;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .fw-file small { margin-left: auto; font-family: var(--mono); font-size: 9px; color: var(--p-muted); font-weight: 500; }
+    .fw-badge { width: 22px; height: 22px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--mono); font-size: 8.5px; font-weight: 700; flex-shrink: 0; }
+    .fw-file.is-source { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .demo-frame[data-phase="drag"] .fw-file.is-source,
+    .demo-frame[data-phase="hover"] .fw-file.is-source { opacity: 0.42; }
+
+    /* Floating DropShelf Edge Panel (tucks into edge handle and slides open smoothly) */
+    .shelf-win {
+      position: absolute; top: 44px; right: 12px;
+      width: 216px; max-width: calc(100% - 24px);
+      background: var(--p-shelf);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      color: var(--p-text);
+      border: 1px solid var(--p-border);
+      border-radius: 13px;
+      padding: 11px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--p-hair);
+      z-index: 4;
+      transform: translateX(0);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .demo-frame.edge-left .shelf-win { right: auto; left: 12px; }
+    .demo-frame[data-phase="idle"] .shelf-win,
+    .demo-frame[data-phase="grab"] .shelf-win {
+      transform: translateX(calc(100% - 6px));
+    }
+    .demo-frame.edge-left[data-phase="idle"] .shelf-win,
+    .demo-frame.edge-left[data-phase="grab"] .shelf-win {
+      transform: translateX(calc(-100% + 6px));
+    }
+    .demo-frame[data-phase="hover"] .shelf-win {
+      border-color: var(--accent);
+    }
+    .shelf-handle {
+      position: absolute; top: 50%; left: -5px; transform: translateY(-50%);
+      width: 4px; height: 42px; border-radius: 99px;
+      background: var(--accent); opacity: 0.85;
+    }
+    .demo-frame.edge-left .shelf-handle { left: auto; right: -5px; }
+
+    .sw-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid var(--p-border); }
+    .sw-head small { font-size: 9.5px; color: var(--p-muted); font-weight: 500; }
+    .sw-list { display: grid; gap: 5px; min-height: 114px; align-content: start; }
+    .sw-empty { border: 1.5px dashed var(--p-border); border-radius: 9px; display: grid; place-items: center; text-align: center; padding: 18px 8px; font-size: 10.5px; color: var(--p-muted); }
+    .sw-drop-hint {
+      border: 1.5px dashed var(--accent);
+      background: var(--accent-soft);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      display: none;
+    }
+    .demo-frame[data-phase="hover"] .sw-drop-hint { display: block; }
+    .sw-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: var(--p-row); border: 1px solid var(--p-border); font-size: 11px; min-width: 0; }
+    .sw-item-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .sw-ico { width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--mono); font-size: 8.5px; font-weight: 700; flex-shrink: 0; }
+    .sw-meta { min-width: 0; }
+    .sw-item strong { display: block; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sw-item small { color: var(--p-muted); font-size: 9px; }
+    .sw-del { border: 0; background: transparent; color: var(--p-muted); cursor: pointer; font-size: 13px; padding: 0 3px; }
     .sw-del:hover { color: var(--p-text); }
-    .sw-foot { margin-top: 9px; padding-top: 7px; border-top: 1px solid var(--p-border); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--p-muted); }
-    .demo-controls { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
-    .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .sw-foot { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--p-border); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; color: var(--p-muted); }
+
+    /* Animated dragged file pill + macOS cursor */
+    .drag-ghost {
+      position: absolute; top: 82px; left: 32px; z-index: 8;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 9px;
+      background: var(--p-win);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+      font-size: 10.5px; font-weight: 700; color: var(--p-text);
+      opacity: 0; pointer-events: none;
+      transform: translate(0, 0) scale(0.95);
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .demo-frame.edge-left .drag-ghost { left: auto; right: 32px; }
+    .demo-frame[data-phase="grab"] .drag-ghost { opacity: 1; transform: translate(6px, -2px) scale(1); }
+    .demo-frame[data-phase="drag"] .drag-ghost { opacity: 1; transform: translate(232px, 16px) scale(0.98); }
+    .demo-frame[data-phase="hover"] .drag-ghost { opacity: 1; transform: translate(290px, 22px) scale(0.9); }
+    .demo-frame[data-phase="drop"] .drag-ghost { opacity: 0; transform: translate(310px, 34px) scale(0.75); }
+    .demo-frame.edge-left[data-phase="drag"] .drag-ghost { transform: translate(-232px, 16px) scale(0.98); }
+    .demo-frame.edge-left[data-phase="hover"] .drag-ghost { transform: translate(-290px, 22px) scale(0.9); }
+    .demo-frame.edge-left[data-phase="drop"] .drag-ghost { transform: translate(-310px, 34px) scale(0.75); }
+
+    .pointer {
+      position: absolute; top: 90px; left: 104px; width: 18px; height: 18px;
+      z-index: 9; pointer-events: none; opacity: 0;
+      transform: translate(-30px, 30px);
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
+    }
+    .demo-frame.edge-left .pointer { left: auto; right: 104px; }
+    .demo-frame[data-phase="grab"] .pointer { opacity: 1; transform: translate(0, 0); }
+    .demo-frame[data-phase="drag"] .pointer { opacity: 1; transform: translate(226px, 18px); }
+    .demo-frame[data-phase="hover"] .pointer { opacity: 1; transform: translate(284px, 24px); }
+    .demo-frame[data-phase="drop"] .pointer { opacity: 0; transform: translate(284px, 24px); }
+    .demo-frame.edge-left[data-phase="drag"] .pointer { transform: translate(-226px, 18px); }
+    .demo-frame.edge-left[data-phase="hover"] .pointer { transform: translate(-284px, 24px); }
+    .demo-frame.edge-left[data-phase="drop"] .pointer { transform: translate(-284px, 24px); }
+
+    .mini-dock {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      height: 16px; width: 120px; border-radius: 999px;
+      background: var(--p-bar); border: 1px solid var(--p-border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      opacity: 0.72; z-index: 2;
+    }
+
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .chip { font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active, .chip.primary { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    @media (max-width: 520px) {
+      .demo-frame { height: 344px; }
+      .finder-win { width: 185px; }
+      .shelf-win { width: 196px; }
+      .drag-ghost, .pointer { display: none; }
+      .demo-controls { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shelf-win, .drag-ghost, .pointer, .finder-win { transition: none !important; }
+      .shelf-win { transform: translateX(0) !important; }
+      .drag-ghost, .pointer { display: none !important; }
+    }
 
     /* Specs & Sections */
     .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -102,12 +284,11 @@
     h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.025em; }
     .sec-lead { margin: 0 0 24px; color: var(--muted); font-size: 14.5px; max-width: 600px; }
 
-    /* Tabs */
     .tabs-bar { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 22px; overflow-x: auto; scrollbar-width: none; }
     .tabs-bar::-webkit-scrollbar { display: none; }
     .tab-btn { font-family: var(--sans); font-size: 13.5px; font-weight: 500; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
     .tab-btn[aria-selected="true"] { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
-    .tab-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .tab-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
     .tab-panel[hidden] { display: none; }
     .tab-panel h3 { margin: 0 0 8px; font-size: 17px; }
     .tab-panel p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -117,7 +298,6 @@
     .kv-row span { color: var(--muted); }
     .kv-row code { font-family: var(--mono); font-size: 11.5px; }
 
-    /* Comparison table */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); }
@@ -125,7 +305,6 @@
     th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); background: var(--surface-alt); }
     .hl { color: var(--ok); font-weight: 700; }
 
-    /* FAQ */
     .faq-list { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
     details.faq-item { border-bottom: 1px solid var(--border); }
     details.faq-item:last-child { border-bottom: 0; }
@@ -157,14 +336,14 @@
 
     footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
     footer a { color: var(--muted); text-decoration: none; }
-    @media (max-width: 760px) { .tab-panel { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .tab-panel { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 640px) {
       .wrap { padding: 0 16px; }
       .nav-r a.hide-sm { display: none; }
-      .specs { grid-template-columns: repeat(2, 1fr); }
+      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .spec:nth-child(even) { border-right: 0; }
       .spec:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-      .dl-grid, .more-grid { grid-template-columns: 1fr; }
+      .dl-grid, .more-grid { grid-template-columns: minmax(0, 1fr); }
       .cta-row { flex-direction: column; }
       .cta-row .btn { width: 100%; min-height: 44px; }
     }
@@ -200,19 +379,44 @@
         <div class="meta" data-i18n="meta">MIT License · Zero telemetry · 100% offline · 1.3 MB .dmg</div>
       </div>
 
-      <div class="demo-frame" id="demoFrame" data-preview="dark">
-        <div class="mac-bar">
-          <span class="mb-badge">tray <span id="mbCount">2</span></span>
-          <span>17:20</span>
-        </div>
-        <div class="demo-screen" id="demoScreen">
-          <div class="shelf-win">
+      <div class="stage-col">
+        <div class="demo-frame" id="demoFrame" data-preview="dark" data-phase="drop" aria-label="DropShelf macOS desktop preview">
+          <div class="mac-bar">
+            <div class="mb-l">
+              <svg width="10" height="12" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.6 9.1c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7C3.4 4.4 2.1 5.2 1.4 6.5c-1.5 2.5-.4 6.3 1 8.4.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4 0 0-2.4-.9-2.4-3.5zM9.6 3c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.7-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
+              <strong>Finder</strong>
+            </div>
+            <div class="mb-r">
+              <span class="mb-badge">tray <span id="mbCount">2</span></span>
+              <span class="mb-time">17:20</span>
+            </div>
+          </div>
+
+          <div class="finder-win">
+            <div class="fw-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span>Desktop</span></div>
+            <div class="fw-list">
+              <div class="fw-file is-source"><span class="fw-badge">PDF</span><span>Q4-Report.pdf</span><small>3.1 MB</small></div>
+              <div class="fw-file"><span class="fw-badge">KEY</span><span>deck-final.key</span><small>12 MB</small></div>
+              <div class="fw-file"><span class="fw-badge">PNG</span><span>hero-shot.png</span><small>920 KB</small></div>
+            </div>
+          </div>
+
+          <div class="shelf-win" id="shelfWin">
+            <div class="shelf-handle" aria-hidden="true"></div>
             <div class="sw-head"><strong>DropShelf</strong><small id="swEdge">Right edge</small></div>
             <div class="sw-list" id="swList"></div>
+            <div class="sw-drop-hint" data-i18n="dropHere">Release to park</div>
             <div class="sw-foot"><span id="swCount">2 items</span><span>Esc · Clear</span></div>
           </div>
+
+          <div class="drag-ghost" aria-hidden="true"><span class="fw-badge" style="width:18px;height:18px;font-size:8px;">PDF</span><span>Q4-Report.pdf</span></div>
+          <svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 10-6.2 1.1L9.5 21 5 3z" fill="#fff" stroke="#111318" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+          <div class="mini-dock" aria-hidden="true"></div>
         </div>
+
         <div class="demo-controls">
+          <button class="chip primary" id="replayBtn" type="button" data-i18n="replay">Replay</button>
           <button class="chip" id="addFileBtn" type="button" data-i18n="addFile">+ File</button>
           <button class="chip" id="addTextBtn" type="button" data-i18n="addText">+ Snippet</button>
           <button class="chip" id="edgeBtn" type="button" data-i18n="flipEdge">Switch Edge</button>
@@ -353,6 +557,7 @@
         heroLead: "Free, open-source alternative to Yoink written in pure Swift. Park files, folders, or text snippets on the screen edge while switching apps, spaces, or fullscreen windows.",
         copy: "Copy", copied: "Copied", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
         meta: "MIT License · Zero telemetry · 100% offline · 1.3 MB .dmg",
+        replay: "Replay", pause: "Pause", dropHere: "Release to park",
         addFile: "+ File", addText: "+ Snippet", flipEdge: "Switch Edge", clear: "Clear",
         themeLight: "Light", themeDark: "Dark",
         edgeR: "Right edge", edgeL: "Left edge",
@@ -388,6 +593,7 @@
         heroLead: "Бесплатный open-source аналог Yoink на чистом Swift. Бросай туда файлы, папки и куски текста, пока переключаешься между окнами и рабочими столами.",
         copy: "Копировать", copied: "Скопировано", ctaArm: "Apple Silicon (.dmg)", ctaIntel: "Intel Mac (.dmg)",
         meta: "MIT License · Без телеметрии · 100% офлайн · 1.3 МБ .dmg",
+        replay: "Повторить", pause: "Пауза", dropHere: "Отпусти, чтобы положить",
         addFile: "+ Файл", addText: "+ Текст", flipEdge: "Сменить край", clear: "Очистить",
         themeLight: "Светлая", themeDark: "Тёмная",
         edgeR: "Правый край", edgeL: "Левый край",
@@ -417,15 +623,17 @@
         explore1: "Открыть SnapOCR →", explore2: "Открыть MacVPN Share →"
       }
     };
+
     const frame = document.getElementById("demoFrame");
     const themeBtn = document.getElementById("themeBtn");
-    const swScreen = document.getElementById("demoScreen");
+    const replayBtn = document.getElementById("replayBtn");
     const swEdge = document.getElementById("swEdge");
     const swList = document.getElementById("swList");
     const swCount = document.getElementById("swCount");
     const mbCount = document.getElementById("mbCount");
     const sel = document.getElementById("langSel");
     let lang = "en";
+
     const sampleFiles = [
       { ext: "PDF", t: "design-spec.pdf", s: "2.4 MB" },
       { ext: "PNG", t: "screenshot-1420.png", s: "840 KB" },
@@ -434,36 +642,108 @@
     ];
     let idx = 2;
     let items = [sampleFiles[0], sampleFiles[1]];
+
     function render() {
       mbCount.textContent = items.length;
       swCount.textContent = lang === "ru" ? (items.length + " шт.") : (items.length + " item" + (items.length === 1 ? "" : "s"));
-      swEdge.textContent = swScreen.classList.contains("left") ? T[lang].edgeL : T[lang].edgeR;
+      swEdge.textContent = frame.classList.contains("edge-left") ? T[lang].edgeL : T[lang].edgeR;
       if (!items.length) {
-        swList.innerHTML = "<div class=\"sw-empty\">" + (lang === "ru" ? "Полка пуста — нажми + Файл" : "Shelf is empty — click + File") + "</div>";
+        swList.innerHTML = '<div class="sw-empty">' + (lang === "ru" ? "Полка пуста — нажми + Файл" : "Shelf is empty — click + File") + '</div>';
         return;
       }
       swList.innerHTML = items.map((it, i) =>
-        "<div class=\"sw-item\"><div class=\"sw-item-left\"><span class=\"sw-ico\">" + it.ext + "</span><div><strong>" + it.t + "</strong><small>" + it.s + "</small></div></div><button class=\"sw-del\" data-i=\"" + i + "\" aria-label=\"Remove\">×</button></div>"
+        '<div class="sw-item"><div class="sw-item-left"><span class="sw-ico">' + it.ext + '</span><div class="sw-meta"><strong>' + it.t + '</strong><small>' + it.s + '</small></div></div><button class="sw-del" data-i="' + i + '" aria-label="Remove">×</button></div>'
       ).join("");
-      swList.querySelectorAll(".sw-del").forEach(b => b.addEventListener("click", () => { items.splice(+b.dataset.i, 1); render(); }));
+      swList.querySelectorAll(".sw-del").forEach(b => b.addEventListener("click", () => {
+        stopAtOpen();
+        items.splice(+b.dataset.i, 1);
+        render();
+      }));
     }
+
+    // 2-loop slow drag-to-edge choreography, then pauses open
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timers = [];
+    let isPlaying = false;
+    let loopsDone = 0;
+    const MAX_LOOPS = 2;
+
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+    function stopAtOpen() {
+      clearTimers();
+      isPlaying = false;
+      frame.dataset.phase = "drop";
+      replayBtn.textContent = T[lang].replay;
+    }
+    function runLoop() {
+      clearTimers();
+      items = [sampleFiles[0]];
+      render();
+      frame.dataset.phase = "idle";
+      timers.push(setTimeout(() => { frame.dataset.phase = "grab"; }, 300));
+      timers.push(setTimeout(() => { frame.dataset.phase = "drag"; }, 950));
+      timers.push(setTimeout(() => { frame.dataset.phase = "hover"; }, 2250));
+      timers.push(setTimeout(() => {
+        items = [{ ext: "PDF", t: "Q4-Report.pdf", s: "3.1 MB" }, sampleFiles[0]];
+        render();
+        frame.dataset.phase = "drop";
+      }, 3050));
+      timers.push(setTimeout(() => {
+        loopsDone += 1;
+        if (loopsDone < MAX_LOOPS && isPlaying) {
+          runLoop();
+        } else {
+          stopAtOpen();
+        }
+      }, 5400));
+    }
+    function startPlayback() {
+      if (reduceMotion) { stopAtOpen(); return; }
+      loopsDone = 0;
+      isPlaying = true;
+      replayBtn.textContent = T[lang].pause;
+      runLoop();
+    }
+
     function updateThemeBtn() { themeBtn.textContent = frame.dataset.preview === "dark" ? T[lang].themeLight : T[lang].themeDark; }
     function apply(l) {
-      lang = T[l] ? l : "en"; document.documentElement.lang = lang; sel.value = lang;
+      lang = T[l] ? l : "en";
+      document.documentElement.lang = lang;
+      sel.value = lang;
       document.querySelectorAll("[data-i18n]").forEach(el => { if (T[lang][el.dataset.i18n]) el.textContent = T[lang][el.dataset.i18n]; });
       document.querySelectorAll("[data-i18n-html]").forEach(el => { if (T[lang][el.dataset.i18nHtml]) el.innerHTML = T[lang][el.dataset.i18nHtml]; });
-      updateThemeBtn(); render();
+      replayBtn.textContent = isPlaying ? T[lang].pause : T[lang].replay;
+      updateThemeBtn();
+      render();
     }
+
     if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) frame.dataset.preview = "light";
     themeBtn.addEventListener("click", () => { frame.dataset.preview = frame.dataset.preview === "dark" ? "light" : "dark"; updateThemeBtn(); });
-    document.getElementById("addFileBtn").addEventListener("click", () => { items.unshift(sampleFiles[idx++ % sampleFiles.length]); if (items.length > 5) items.pop(); render(); });
-    document.getElementById("addTextBtn").addEventListener("click", () => { items.unshift({ ext: "TXT", t: "https://andl4l.github.io/...", s: lang === "ru" ? "29 симв." : "29 chars" }); if (items.length > 5) items.pop(); render(); });
-    document.getElementById("edgeBtn").addEventListener("click", (e) => { swScreen.classList.toggle("left"); e.target.classList.toggle("active"); render(); });
-    document.getElementById("clearBtn").addEventListener("click", () => { items = []; render(); });
+    replayBtn.addEventListener("click", () => { if (isPlaying) { stopAtOpen(); } else { startPlayback(); } });
+    document.getElementById("addFileBtn").addEventListener("click", () => {
+      stopAtOpen();
+      items.unshift(sampleFiles[idx++ % sampleFiles.length]);
+      if (items.length > 3) items.pop();
+      render();
+    });
+    document.getElementById("addTextBtn").addEventListener("click", () => {
+      stopAtOpen();
+      items.unshift({ ext: "TXT", t: "https://andl4l.github.io/...", s: lang === "ru" ? "29 симв." : "29 chars" });
+      if (items.length > 3) items.pop();
+      render();
+    });
+    document.getElementById("edgeBtn").addEventListener("click", (e) => {
+      stopAtOpen();
+      frame.classList.toggle("edge-left");
+      e.target.classList.toggle("active");
+      render();
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => { stopAtOpen(); items = []; render(); });
     document.getElementById("copyBtn").addEventListener("click", async (e) => {
       try { await navigator.clipboard.writeText(document.getElementById("brewCmd").textContent); } catch {}
-      e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1200);
+      e.target.textContent = T[lang].copied; setTimeout(() => { e.target.textContent = T[lang].copy; }, 1200);
     });
+
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
     tabs.forEach((tab, i) => {
@@ -476,9 +756,24 @@
         if (e.key === "ArrowLeft") { e.preventDefault(); tabs[(i - 1 + tabs.length) % tabs.length].click(); tabs[(i - 1 + tabs.length) % tabs.length].focus(); }
       });
     });
+
     const saved = localStorage.getItem("suite_lang");
     apply(saved || ((navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en"));
     sel.addEventListener("change", () => { localStorage.setItem("suite_lang", sel.value); apply(sel.value); });
+
+    let autoStarted = false;
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        if (!autoStarted && entries.some(en => en.isIntersecting)) {
+          autoStarted = true;
+          io.disconnect();
+          startPlayback();
+        }
+      }, { threshold: 0.35 });
+      io.observe(frame);
+    } else {
+      stopAtOpen();
+    }
   </script>
 </body>
 </html>

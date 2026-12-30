@@ -39,8 +39,13 @@
     .lead { margin: 0; font-size: 16.5px; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 56px; }
     @media (max-width: 680px) { .wrap { padding: 0 16px; } .grid { grid-template-columns: 1fr; } header { padding: 40px 0 28px; } }
-    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.14s ease, transform 0.14s ease; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.14s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+    .card.pre-reveal { opacity: 0; transform: translateY(10px); }
     .card:hover { border-color: var(--text); transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none !important; }
+      .card.pre-reveal { opacity: 1 !important; transform: none !important; }
+    }
     .card-top { display: flex; align-items: center; gap: 12px; }
     .icon-box { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
     .card h2 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
@@ -159,6 +164,24 @@
     const init = saved || ((navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en");
     apply(init);
     sel.addEventListener("change", () => { localStorage.setItem("suite_lang", sel.value); apply(sel.value); });
+
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cards = document.querySelectorAll(".grid .card");
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      cards.forEach((c, i) => {
+        c.classList.add("pre-reveal");
+        c.style.transitionDelay = (i * 60) + "ms";
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.remove("pre-reveal");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      cards.forEach((c) => io.observe(c));
+    }
   </script>
 </body>
 </html>
