@@ -182,6 +182,16 @@
       }, { threshold: 0.15 });
       cards.forEach((c) => io.observe(c));
     }
+
+    // Lightweight session-deduped traffic tracking
+    if (location.protocol === "https:") {
+      try {
+        if (!sessionStorage.getItem("hit_mac-suite")) {
+          sessionStorage.setItem("hit_mac-suite", "1");
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/mac-suite", { keepalive: true }).catch(() => {});
+        }
+      } catch {}
+    }
   </script>
 </body>
 </html>

@@ -383,6 +383,10 @@
     .more-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .more-card em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--accent); }
 
+    .fb-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; margin: 28px 0 32px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); }
+    .fb-strip strong { display: block; font-size: 15.5px; margin-bottom: 3px; }
+    .fb-strip span { font-size: 13.5px; color: var(--muted); }
+    .fb-actions { display: flex; flex-wrap: wrap; gap: 9px; }
     footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
     footer a { color: var(--muted); text-decoration: none; }
     @media (max-width: 760px) { .tab-panel { grid-template-columns: minmax(0, 1fr); } }
@@ -605,6 +609,17 @@
       </div>
     </section>
 
+    <div class="fb-strip">
+      <div>
+        <strong data-i18n="fbTitle">Questions, feedback, or feature ideas?</strong>
+        <span data-i18n="fbLead">Start a discussion or report an issue directly on GitHub.</span>
+      </div>
+      <div class="fb-actions">
+        <a class="btn btn-p" href="https://github.com/Andl4l/mac-suite/discussions" target="_blank" rel="noreferrer" data-i18n="fbDisc">GitHub Discussions →</a>
+        <a class="btn btn-s" href="https://github.com/Andl4l/mac-suite/issues/new" target="_blank" rel="noreferrer" data-i18n="fbIssue">Report a Bug →</a>
+      </div>
+    </div>
+
     <footer>
       <span>SnapOCR v1.0.0 · MIT License · <a href="../">Andl4l Mac Suite</a></span>
       <a href="https://github.com/Andl4l/mac-suite" target="_blank" rel="noreferrer">GitHub</a>
@@ -645,7 +660,10 @@
         moreTitle: "More utilities by Andl4l", moreLead: "Tiny, open-source tools sharing one Homebrew tap and zero tracking.",
         m1P: "Share your Mac's connection as a private VLESS + REALITY or WebSocket VPN tunnel with instant QR codes.",
         m2P: "Monitor Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas and spend on macOS and Windows.",
-        explore1: "Open MacVPN Share →", explore2: "Open QuotaBar →"
+        explore1: "Open MacVPN Share →", explore2: "Open QuotaBar →",
+        fbTitle: "Questions, feedback, or feature ideas?",
+        fbLead: "Start a discussion or report an issue directly on GitHub.",
+        fbDisc: "GitHub Discussions →", fbIssue: "Report a Bug →"
       },
       ru: {
         navSuite: "Все утилиты", navFeatures: "Фичи", navCompare: "Сравнение", navInstall: "Скачать",
@@ -679,7 +697,10 @@
         moreTitle: "Ещё утилиты от Andl4l", moreLead: "Крошечные open-source тулзы, один Homebrew tap и ноль трекинга.",
         m1P: "Раздавай интернет со своего Mac как приватный VLESS + REALITY или WebSocket VPN с мгновенным QR-кодом.",
         m2P: "Мониторь квоты и расходы Antigravity, OpenRouter, OpenAI, Anthropic и DeepSeek на macOS и Windows.",
-        explore1: "Открыть MacVPN Share →", explore2: "Открыть QuotaBar →"
+        explore1: "Открыть MacVPN Share →", explore2: "Открыть QuotaBar →",
+        fbTitle: "Вопросы, отзывы или идеи для фич?",
+        fbLead: "Напиши в обсуждения или заведи ишью прямо на GitHub.",
+        fbDisc: "Обсуждения на GitHub →", fbIssue: "Сообщить о баге →"
       }
     };
 
@@ -842,6 +863,21 @@
       io.observe(stage);
     } else {
       stopAtResult();
+    }
+
+    // Lightweight session-deduped traffic & download tracking
+    if (location.protocol === "https:") {
+      try {
+        if (!sessionStorage.getItem("hit_snapocr")) {
+          sessionStorage.setItem("hit_snapocr", "1");
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/snapocr", { keepalive: true }).catch(() => {});
+        }
+      } catch {}
+      document.querySelectorAll('a[href$=".dmg"], a[href$=".exe"]').forEach((a) => {
+        a.addEventListener("click", () => {
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/dl-snapocr", { keepalive: true }).catch(() => {});
+        });
+      });
     }
   </script>
 </body>

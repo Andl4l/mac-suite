@@ -334,6 +334,10 @@
     .more-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .more-card em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--accent); }
 
+    .fb-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; margin: 28px 0 32px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); }
+    .fb-strip strong { display: block; font-size: 15.5px; margin-bottom: 3px; }
+    .fb-strip span { font-size: 13.5px; color: var(--muted); }
+    .fb-actions { display: flex; flex-wrap: wrap; gap: 9px; }
     footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
     footer a { color: var(--muted); text-decoration: none; }
     @media (max-width: 760px) { .tab-panel { grid-template-columns: minmax(0, 1fr); } }
@@ -542,6 +546,17 @@
       </div>
     </section>
 
+    <div class="fb-strip">
+      <div>
+        <strong data-i18n="fbTitle">Questions, feedback, or feature ideas?</strong>
+        <span data-i18n="fbLead">Start a discussion or report an issue — no signup outside GitHub.</span>
+      </div>
+      <div class="fb-actions">
+        <a class="btn btn-p" href="https://github.com/Andl4l/mac-suite/discussions" target="_blank" rel="noreferrer" data-i18n="fbDisc">GitHub Discussions →</a>
+        <a class="btn btn-s" href="https://github.com/Andl4l/mac-suite/issues/new" target="_blank" rel="noreferrer" data-i18n="fbIssue">Report a Bug →</a>
+      </div>
+    </div>
+
     <footer>
       <span>DropShelf v1.0.0 · MIT License · <a href="../">Andl4l Mac Suite</a></span>
       <a href="https://github.com/Andl4l/mac-suite" target="_blank" rel="noreferrer">GitHub</a>
@@ -584,7 +599,10 @@
         moreTitle: "More utilities by Andl4l", moreLead: "Same clean native approach — tiny binaries, zero telemetry, one Homebrew tap.",
         m1P: "Press Cmd+Shift+2, select any screen region, and copy Russian + English text offline with Apple Vision OCR.",
         m2P: "Turn your Mac into a private VLESS + REALITY or WebSocket relay with instant QR codes for mobile clients.",
-        explore1: "Open SnapOCR →", explore2: "Open MacVPN Share →"
+        explore1: "Open SnapOCR →", explore2: "Open MacVPN Share →",
+        fbTitle: "Questions, feedback, or feature ideas?",
+        fbLead: "Start a discussion or report an issue directly on GitHub.",
+        fbDisc: "GitHub Discussions →", fbIssue: "Report a Bug →"
       },
       ru: {
         navSuite: "Все утилиты", navFeatures: "Фичи", navCompare: "Сравнение", navInstall: "Скачать",
@@ -620,7 +638,10 @@
         moreTitle: "Ещё утилиты от Andl4l", moreLead: "Тот же подход — крошечный вес, без телеметрии, один Homebrew tap.",
         m1P: "Жмёшь Cmd+Shift+2, выделяешь область экрана и сразу копируешь русский и английский текст офлайн через Apple Vision.",
         m2P: "Поднимает приватный VPN-релей (VLESS + REALITY / WebSocket) прямо на Mac с готовым QR-кодом для телефона.",
-        explore1: "Открыть SnapOCR →", explore2: "Открыть MacVPN Share →"
+        explore1: "Открыть SnapOCR →", explore2: "Открыть MacVPN Share →",
+        fbTitle: "Вопросы, отзывы или идеи для фич?",
+        fbLead: "Напиши в обсуждения или заведи ишью прямо на GitHub.",
+        fbDisc: "Обсуждения на GitHub →", fbIssue: "Сообщить о баге →"
       }
     };
 
@@ -773,6 +794,21 @@
       io.observe(frame);
     } else {
       stopAtOpen();
+    }
+
+    // Lightweight session-deduped traffic & download tracking
+    if (location.protocol === "https:") {
+      try {
+        if (!sessionStorage.getItem("hit_dropshelf")) {
+          sessionStorage.setItem("hit_dropshelf", "1");
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/dropshelf", { keepalive: true }).catch(() => {});
+        }
+      } catch {}
+      document.querySelectorAll('a[href$=".dmg"], a[href$=".exe"]').forEach((a) => {
+        a.addEventListener("click", () => {
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/dl-dropshelf", { keepalive: true }).catch(() => {});
+        });
+      });
     }
   </script>
 </body>

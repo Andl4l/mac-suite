@@ -285,6 +285,10 @@
     .more-card em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--accent-dark); }
     @media (prefers-color-scheme: dark) { .more-card em { color: var(--accent); } }
 
+    .fb-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; margin: 28px 0 32px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); }
+    .fb-strip strong { display: block; font-size: 15.5px; margin-bottom: 3px; }
+    .fb-strip span { font-size: 13.5px; color: var(--muted); }
+    .fb-actions { display: flex; flex-wrap: wrap; gap: 9px; }
     footer { padding: 24px 0 44px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--subtle); }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--text); }
@@ -515,6 +519,17 @@
       </div>
     </section>
 
+    <div class="fb-strip">
+      <div>
+        <strong data-i18n="fbTitle">Questions, feedback, or feature ideas?</strong>
+        <span data-i18n="fbLead">Start a discussion or report an issue directly on GitHub.</span>
+      </div>
+      <div class="fb-actions">
+        <a class="btn btn-p" href="https://github.com/Andl4l/mac-suite/discussions" target="_blank" rel="noreferrer" data-i18n="fbDisc">GitHub Discussions →</a>
+        <a class="btn btn-s" href="https://github.com/Andl4l/mac-suite/issues/new" target="_blank" rel="noreferrer" data-i18n="fbIssue">Report a Bug →</a>
+      </div>
+    </div>
+
     <footer>
       <span>MacVPN Share v2.0 · MIT License · <a href="../">Andl4l Mac Suite</a></span>
       <a href="https://github.com/Andl4l/mac-suite" target="_blank" rel="noreferrer">GitHub</a>
@@ -557,7 +572,10 @@
         moreTitle: "More utilities by Andl4l", moreLead: "Tiny native apps sharing one Homebrew tap and zero telemetry.",
         m1P: "Track Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas & API spend on macOS and Windows.",
         m2P: "Floating drag-and-drop shelf anchored to your screen edge. Park files, folders, and snippets while switching spaces.",
-        explore1: "Open QuotaBar →", explore2: "Open DropShelf →"
+        explore1: "Open QuotaBar →", explore2: "Open DropShelf →",
+        fbTitle: "Questions, feedback, or feature ideas?",
+        fbLead: "Start a discussion or report an issue directly on GitHub.",
+        fbDisc: "GitHub Discussions →", fbIssue: "Report a Bug →"
       },
       ru: {
         navSuite: "Все утилиты", navHow: "Как работает", navFeatures: "Фичи", navInstall: "Скачать",
@@ -593,7 +611,10 @@
         moreTitle: "Ещё утилиты от Andl4l", moreLead: "Крошечные нативные тулзы — без телеметрии, один Homebrew tap.",
         m1P: "Квоты и траты API для Antigravity, OpenRouter, OpenAI, Anthropic и DeepSeek на macOS и Windows.",
         m2P: "Плавающая полка у края экрана: паркуй файлы, папки и текст при переключении рабочих столов.",
-        explore1: "Открыть QuotaBar →", explore2: "Открыть DropShelf →"
+        explore1: "Открыть QuotaBar →", explore2: "Открыть DropShelf →",
+        fbTitle: "Вопросы, отзывы или идеи для фич?",
+        fbLead: "Напиши в обсуждения или заведи ишью прямо на GitHub.",
+        fbDisc: "Обсуждения на GitHub →", fbIssue: "Сообщить о баге →"
       }
     };
     const mkWin = document.getElementById("mkWin");
@@ -737,6 +758,21 @@
     } else {
       stopAtOnline();
       flowEl.classList.add("is-visible");
+    }
+
+    // Lightweight session-deduped traffic & download tracking
+    if (location.protocol === "https:") {
+      try {
+        if (!sessionStorage.getItem("hit_macvpn")) {
+          sessionStorage.setItem("hit_macvpn", "1");
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/macvpn", { keepalive: true }).catch(() => {});
+        }
+      } catch {}
+      document.querySelectorAll('a[href$=".dmg"], a[href$=".exe"]').forEach((a) => {
+        a.addEventListener("click", () => {
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/dl-macvpn", { keepalive: true }).catch(() => {});
+        });
+      });
     }
   </script>
 </body>
